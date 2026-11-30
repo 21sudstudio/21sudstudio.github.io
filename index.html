@@ -3,22 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Austral OS Tools</title>
-  <meta name="description" content="Free community tools for the Atari VCS and Austral OS: back up your library, make your installation and update keys. Windows, Linux and macOS.">
+  <title>21° Sud Studio</title>
+  <meta name="description" content="21° Sud Studio, an independent video game studio from Réunion Island, and its Atari VCS special: Austral OS and its free tools.">
   <link rel="icon" href="assets/img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/studio.css">
   <script src="assets/site.js" defer></script>
 </head>
 <body>
   <header class="topbar">
     <div class="wrap">
-      <a class="brand" href="./"><img src="assets/img/logo-austral-os.webp" alt="Austral OS">Austral OS Tools</a>
+      <a class="brand" href="./"><img src="assets/img/logo-21sud-studio.webp" alt="">21° Sud</a>
       <nav class="nav">
-        <a href="backup/" class="hide-small">AUSTRAL BACKUP</a>
-        <a href="usb-creator/" class="hide-small">AUSTRAL USB CREATOR</a>
+        <a href="./" aria-current="page" class="hide-small">21° Sud Studio</a>
+        <a href="austral-os/">Austral OS</a>
+        <a href="usb-creator/" class="hide-small">USB Creator</a>
+        <a href="backup/" class="hide-small">Backup</a>
         <span class="lang" role="group" aria-label="Language">
           <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
           <button type="button" data-set-lang="fr" aria-pressed="false">FR</button>
@@ -32,94 +34,94 @@
       <div class="wrap">
         <div>
           <span class="kicker">
-            <span lang="en">Made by the community, for the community</span>
-            <span lang="fr">Fait par la communauté, pour la communauté</span>
+            <span lang="en">Independent video game studio, from Réunion Island</span>
+            <span lang="fr">Studio de jeux vidéo indépendant, basé à La Réunion</span>
           </span>
           <h1>
-            <span lang="en">Keep your Atari VCS <span class="glow">alive and kicking</span></span>
-            <span lang="fr">Gardez votre Atari VCS <span class="glow">bien vivante</span></span>
+            <span lang="en">Three islands, one latitude.</span>
+            <span lang="fr">Trois îles, une même latitude.</span>
           </h1>
           <p class="lead">
-            <span lang="en">Free tools for Austral OS, the community OS for the Atari VCS. Back up the games you bought, make your installation and update keys. On Windows, Linux and macOS.</span>
-            <span lang="fr">Des outils gratuits pour Austral OS, l'OS communautaire de l'Atari VCS. Sauvegardez les jeux que vous avez achetés, préparez vos clés d'installation et de mise à jour. Sur Windows, Linux et macOS.</span>
+            <span lang="en">21° Sud imagines exploration games where the legends and landscapes of Réunion, Mauritius and Tahiti meet.</span>
+            <span lang="fr">21° Sud imagine des jeux d'exploration où se répondent les légendes et les paysages de La Réunion, de Maurice et de Tahiti.</span>
           </p>
           <div class="buttons">
-            <a class="btn primary" href="#tools">
-              <span lang="en">See the tools</span><span lang="fr">Voir les outils</span>
-            </a>
-            <a class="btn ghost" data-discord href="#">
-              <span lang="en">Join us on Discord</span><span lang="fr">Rejoignez-nous sur Discord</span>
-            </a>
+            <a class="btn lava" href="#atari-vcs"><span lang="en">Atari VCS special</span><span lang="fr">Spécial Atari VCS</span></a>
+            <a class="btn line" href="#studio"><span lang="en">The studio</span><span lang="fr">Le studio</span></a>
           </div>
         </div>
-        <div class="hero-art">
-          <div class="halo"></div>
-          <img src="assets/img/austi-gamer.webp" alt="Austi, the Austral OS mascot, with his headset and controller" width="512" height="512">
-          <img class="ship" src="assets/img/ship.webp" alt="" width="335" height="347">
-        </div>
+        <img class="medallion" src="assets/img/logo-21sud-studio.webp" alt="21° Sud Studio" width="360" height="360">
       </div>
     </section>
+    <div class="islands-strip">La Réunion · Maurice · Tahiti</div>
 
-    <section id="tools">
+    <section id="studio">
       <div class="wrap">
-        <h2><span lang="en">The tools</span><span lang="fr">Les outils</span></h2>
+        <h2><span lang="en">An archipelago of inspirations</span><span lang="fr">Un archipel d'inspirations</span></h2>
         <p class="section-lead">
-          <span lang="en">Each one is a single app with a friendly window, Austi included.</span>
-          <span lang="fr">Chacun est une seule application, avec une fenêtre conviviale, Austi compris.</span>
+          <span lang="en">The studio's name comes from the latitude that crosses these islands. Each one brings its relief, its light and its stories to the worlds we build.</span>
+          <span lang="fr">Le nom du studio vient de la latitude qui traverse ces îles. Chacune apporte son relief, sa lumière et ses récits aux mondes que nous construisons.</span>
         </p>
-        <div class="cards">
-          <article class="card tool">
-            <span class="tag"><span lang="en">Available</span><span lang="fr">Disponible</span></span>
-            <h3>AUSTRAL BACKUP</h3>
-            <p>
-              <span lang="en">Save a personal copy of the Atari VCS Store games and apps you own, before the Store closes. Only what your account bought, nothing else.</span>
-              <span lang="fr">Gardez une copie personnelle des jeux et applications du Store Atari VCS que vous possédez, avant la fermeture du Store. Uniquement ce que votre compte a acheté.</span>
-            </p>
-            <div class="buttons">
-              <a class="btn primary" href="backup/"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
-            </div>
-            <img class="austi" src="assets/img/austi-happy.webp" alt="" width="512" height="512">
-          </article>
-          <article class="card tool">
-            <span class="tag"><span lang="en">Available</span><span lang="fr">Disponible</span></span>
-            <h3>AUSTRAL USB CREATOR</h3>
-            <p>
-              <span lang="en">Make your Austral OS installation key, with or without the game packs, or an update key for a console already on Austral OS.</span>
-              <span lang="fr">Préparez votre clé d'installation d'Austral OS, avec ou sans les packs de jeux, ou une clé de mise à jour pour une console déjà sous Austral OS.</span>
-            </p>
-            <div class="buttons">
-              <a class="btn primary" href="usb-creator/"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
-            </div>
-            <img class="austi" src="assets/img/austi-thumbs-up.webp" alt="" width="512" height="512">
-          </article>
+        <div class="island">
+          <span class="deg">21°</span>
+          <h3>La Réunion</h3>
+          <p><span lang="en">Volcanic peaks, deep cirques and cloud forests: the raw relief that shapes our scenery.</span><span lang="fr">Pitons volcaniques, cirques encaissés et forêts de nuages : le relief brut qui façonne les décors du studio.</span></p>
+        </div>
+        <div class="island">
+          <span class="deg">20°</span>
+          <h3>Maurice</h3>
+          <p><span lang="en">Lagoons, steep peaks and Creole memory: the colour and softness of island tales.</span><span lang="fr">Lagons, pitons acérés et mémoire créole : la couleur et la douceur des récits insulaires.</span></p>
+        </div>
+        <div class="island">
+          <span class="deg">17°</span>
+          <h3>Tahiti</h3>
+          <p><span lang="en">Marae, tiki and Polynesian mythology: the ancient memory at the heart of our quests.</span><span lang="fr">Marae, tiki et mythologie polynésienne : la mémoire ancienne au cœur des quêtes du studio.</span></p>
         </div>
       </div>
     </section>
 
-    <section>
+    <section class="vcs" id="atari-vcs">
       <div class="wrap">
-        <h2><span lang="en">Why these tools?</span><span lang="fr">Pourquoi ces outils ?</span></h2>
-        <div class="features">
-          <div class="feature">
-            <div class="emoji">🎮</div>
-            <h4><span lang="en">Your games stay yours</span><span lang="fr">Vos jeux restent les vôtres</span></h4>
-            <p><span lang="en">Keep what you bought, play it on Austral OS for years.</span><span lang="fr">Gardez ce que vous avez acheté et jouez-y sur Austral OS pendant des années.</span></p>
+        <div class="intro">
+          <div>
+            <span class="label"><span lang="en">Atari VCS special</span><span lang="fr">Spécial Atari VCS</span></span>
+            <h2>
+              <span lang="en">Keeping the Atari VCS alive</span>
+              <span lang="fr">Garder l'Atari VCS en vie</span>
+            </h2>
+            <p>
+              <span lang="en">We love the Atari VCS. With its community, 21° Sud Studio makes Austral OS, an OS for the console that needs no Atari server, and free tools to keep your games and install it.</span>
+              <span lang="fr">Nous aimons l'Atari VCS. Avec sa communauté, 21° Sud Studio réalise Austral OS, un OS pour la console qui se passe des serveurs d'Atari, et des outils gratuits pour garder vos jeux et l'installer.</span>
+            </p>
+            <div class="buttons">
+              <a class="btn lava" href="austral-os/"><span lang="en">Discover Austral OS</span><span lang="fr">Découvrir Austral OS</span></a>
+              <a class="btn line" data-discord href="#"><span lang="en">Join us on Discord</span><span lang="fr">Rejoignez-nous sur Discord</span></a>
+            </div>
           </div>
-          <div class="feature">
-            <div class="emoji">🔒</div>
-            <h4><span lang="en">Respectful</span><span lang="fr">Respectueux</span></h4>
-            <p><span lang="en">No tracking, no account of ours, nothing stored behind your back.</span><span lang="fr">Aucun pistage, aucun compte chez nous, rien d'enregistré dans votre dos.</span></p>
+          <div class="art">
+            <img class="logo" src="assets/img/logo-austral-os.webp" alt="Austral OS" width="560" height="560">
+            <img class="austi" src="assets/img/austi-gamer.webp" alt="Austi, the Austral OS mascot" width="512" height="512">
           </div>
-          <div class="feature">
-            <div class="emoji">💻</div>
-            <h4><span lang="en">Windows, Linux, macOS</span><span lang="fr">Windows, Linux, macOS</span></h4>
-            <p><span lang="en">The same tool on every computer of the house.</span><span lang="fr">Le même outil sur tous les ordinateurs de la maison.</span></p>
-          </div>
-          <div class="feature">
-            <img class="feature-austi" src="assets/img/austi-happy.webp" alt="" width="512" height="512">
-            <h4><span lang="en">Austi is here to help</span><span lang="fr">Austi est là pour aider</span></h4>
-            <p><span lang="en">Clear steps, friendly messages, and the community on Discord.</span><span lang="fr">Des étapes claires, des messages sympas, et la communauté sur Discord.</span></p>
-          </div>
+        </div>
+        <div class="projects">
+          <a class="project" href="austral-os/">
+            <img src="assets/img/logo-austral-os.webp" alt="" width="560" height="560">
+            <h3>AUSTRAL OS</h3>
+            <p><span lang="en">The community OS for the Atari VCS: games, Store, controllers and apps.</span><span lang="fr">L'OS communautaire de l'Atari VCS : jeux, Boutique, manettes et applications.</span></p>
+            <span class="go"><span lang="en">Discover</span><span lang="fr">Découvrir</span> →</span>
+          </a>
+          <a class="project" href="usb-creator/">
+            <img src="assets/img/icon-creator.png" alt="" width="64" height="64">
+            <h3>AUSTRAL USB CREATOR</h3>
+            <p><span lang="en">Make your installation key or an update key. Windows, Linux, macOS.</span><span lang="fr">Préparez votre clé d'installation ou de mise à jour. Windows, Linux, macOS.</span></p>
+            <span class="go"><span lang="en">Download</span><span lang="fr">Télécharger</span> →</span>
+          </a>
+          <a class="project" href="backup/">
+            <img src="assets/img/icon-backup.png" alt="" width="64" height="64">
+            <h3>AUSTRAL BACKUP</h3>
+            <p><span lang="en">Back up the Atari VCS Store games you own. Coming soon.</span><span lang="fr">Sauvegardez les jeux du Store Atari VCS que vous possédez. Bientôt.</span></p>
+            <span class="go"><span lang="en">Learn more</span><span lang="fr">En savoir plus</span> →</span>
+          </a>
         </div>
       </div>
     </section>
@@ -128,13 +130,12 @@
   <footer>
     <div class="wrap">
       <span>
-        <span lang="en">Austral OS is a community project. Atari and VCS are trademarks of their owners; these tools are not made by Atari.</span>
-        <span lang="fr">Austral OS est un projet communautaire. Atari et VCS sont des marques de leurs propriétaires ; ces outils ne sont pas faits par Atari.</span>
+        <span lang="en">21° Sud Studio, Réunion Island. Atari and VCS are trademarks of their owners; Austral OS is not made by Atari.</span>
+        <span lang="fr">21° Sud Studio, La Réunion. Atari et VCS sont des marques de leurs propriétaires ; Austral OS n'est pas fait par Atari.</span>
       </span>
       <div class="made-by">
+        <span><b>21° Sud Studio</b></span>
         <img src="assets/img/logo-21sud-studio.webp" alt="21° Sud Studio" width="360" height="360">
-        <span><span lang="en">Made by</span><span lang="fr">Réalisé par</span> <b>21° Sud Studio</b></span>
-        <img src="assets/img/logo-austral-os.webp" alt="Austral OS" width="560" height="560">
       </div>
     </div>
   </footer>
