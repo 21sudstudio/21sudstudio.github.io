@@ -323,3 +323,5 @@ footer .made-by img { width: 52px; height: 52px; border-radius: 50%; }
   .nav a.hide-small { display: none; }
   .card.tool { padding-right: 26px; padding-bottom: 150px; }
 }
+
+.btn.disabled { opacity: 0.5; cursor: default; pointer-events: none; }

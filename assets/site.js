@@ -54,6 +54,15 @@ function size(bytes) {
   return bytes > 1e6 ? (bytes / 1e6).toFixed(1) + " MB" : Math.round(bytes / 1e3) + " KB";
 }
 
+function comingSoon() {
+  document.querySelectorAll("[data-download]").forEach((link) => {
+    link.removeAttribute("href");
+    link.classList.add("disabled");
+    link.setAttribute("aria-disabled", "true");
+    link.innerHTML = '<span lang="en">Coming soon</span><span lang="fr">Bientôt disponible</span>';
+  });
+}
+
 async function initDownloads() {
   const box = document.querySelector("[data-repo]");
   if (!box) {
@@ -69,6 +78,11 @@ async function initDownloads() {
     const answer = await fetch(`https://api.github.com/repos/${OWNER}/${repo}/releases/latest`, {
       headers: { Accept: "application/vnd.github+json" },
     });
+    if (answer.status === 404) {
+      // No release yet: say so instead of leading to an empty page.
+      comingSoon();
+      return;
+    }
     if (!answer.ok) {
       return;
     }
