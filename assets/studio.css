@@ -111,6 +111,14 @@ section { padding: 80px 0; }
 .project .go { color: #3fd0ff; font-weight: 700; font-size: 14px; }
 .project img { width: 44px; height: 44px; margin-bottom: 10px; }
 
+.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 40px; }
+.pillar { background: rgba(15, 30, 66, 0.7); border: 1px solid rgba(63, 208, 255, 0.18); border-radius: 16px; padding: 20px; }
+.pillar .icon { font-size: 28px; line-height: 1; }
+.pillar h3 { font-family: "Manrope", sans-serif; font-weight: 800; font-size: 18px; color: #5fe0d8; margin: 10px 0 6px; }
+.pillar p { margin: 0; color: #b8c6e6; font-size: 15px; }
+.came-out { font-family: "Fraunces", serif; font-size: 26px; margin: 46px 0 0; color: #e8efff; }
+.flag { width: 22px; height: 22px; vertical-align: -3px; margin-right: 4px; }
+
 /* ---- footer ---- */
 footer { border-top: 1px solid var(--line); padding: 30px 0 40px; color: var(--soft); font-size: 14px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
