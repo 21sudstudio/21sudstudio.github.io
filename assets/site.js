@@ -1,0 +1,100 @@
+// Austral OS tools: the language switch (English / French, remembered) and
+// the download buttons, filled from the latest GitHub release of each tool.
+
+const OWNER = "21sudstudio";
+// The community's Discord invite: the Discord buttons stay hidden while empty.
+const DISCORD = "https://discord.gg/Tw2jDEnrnD";
+
+// ---- language ----
+function setLanguage(lang) {
+  document.documentElement.dataset.lang = lang;
+  document.documentElement.lang = lang;
+  document.querySelectorAll(".lang button").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.setLang === lang));
+  });
+  try {
+    localStorage.setItem("austral-lang", lang);
+  } catch (error) {
+    // private window: the choice is simply not remembered
+  }
+}
+
+function initLanguage() {
+  let lang = "en";
+  try {
+    lang = localStorage.getItem("austral-lang") || "en";
+  } catch (error) {
+    lang = "en";
+  }
+  setLanguage(lang === "fr" ? "fr" : "en");
+  document.querySelectorAll(".lang button").forEach((button) => {
+    button.addEventListener("click", () => setLanguage(button.dataset.setLang));
+  });
+}
+
+// ---- Discord ----
+function initDiscord() {
+  document.querySelectorAll("[data-discord]").forEach((element) => {
+    if (DISCORD) {
+      element.href = DISCORD;
+    } else {
+      element.hidden = true;
+    }
+  });
+}
+
+// ---- downloads ----
+const PLATFORMS = {
+  windows: /-windows\.zip$/i,
+  linux: /-linux-x86_64\.tar\.gz$/i,
+  macos: /-macos-arm64\.zip$/i,
+};
+
+function size(bytes) {
+  return bytes > 1e6 ? (bytes / 1e6).toFixed(1) + " MB" : Math.round(bytes / 1e3) + " KB";
+}
+
+async function initDownloads() {
+  const box = document.querySelector("[data-repo]");
+  if (!box) {
+    return;
+  }
+  const repo = box.dataset.repo;
+  const page = `https://github.com/${OWNER}/${repo}/releases/latest`;
+  // Until the release is read (or if GitHub does not answer): the release page.
+  document.querySelectorAll("[data-download]").forEach((link) => {
+    link.href = page;
+  });
+  try {
+    const answer = await fetch(`https://api.github.com/repos/${OWNER}/${repo}/releases/latest`, {
+      headers: { Accept: "application/vnd.github+json" },
+    });
+    if (!answer.ok) {
+      return;
+    }
+    const release = await answer.json();
+    document.querySelectorAll("[data-version]").forEach((element) => {
+      element.textContent = release.tag_name || "";
+    });
+    for (const [platform, pattern] of Object.entries(PLATFORMS)) {
+      const asset = (release.assets || []).find((item) => pattern.test(item.name));
+      if (!asset) {
+        continue;
+      }
+      document.querySelectorAll(`[data-download="${platform}"]`).forEach((link) => {
+        link.href = asset.browser_download_url;
+      });
+      document.querySelectorAll(`[data-meta="${platform}"]`).forEach((element) => {
+        element.textContent = `${asset.name} · ${size(asset.size)}`;
+      });
+    }
+  } catch (error) {
+    // offline or rate limited: the buttons keep the release page
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initLanguage();
+  initDiscord();
+  initDownloads();
+});
