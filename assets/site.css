@@ -388,3 +388,11 @@ body.lb-open { overflow: hidden; }
   .shots.phones { grid-template-columns: 1fr 1fr; }
   .shot.phone.wide { grid-column: 1 / -1; }
 }
+
+/* ---- before you start ---- */
+.checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.check { background: rgba(17, 31, 69, 0.9); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+.check .emoji { font-size: 26px; line-height: 1; }
+.check h4 { margin: 10px 0 6px; font-size: 17px; color: var(--turq-light); }
+.check p { margin: 0; color: var(--soft); font-size: 15px; }
+.steps-title { margin: 44px 0 16px; font-size: 22px; }
