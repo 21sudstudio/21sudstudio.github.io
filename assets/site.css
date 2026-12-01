@@ -341,3 +341,11 @@ footer .made-by img { width: 52px; height: 52px; border-radius: 50%; }
 .note-box.no h3 { color: var(--flame); }
 .note-box ul { margin: 0; padding-left: 20px; color: var(--soft); }
 .note-box li { margin: 6px 0; }
+
+/* ---- footer links: Discord, YouTube, GitHub ---- */
+.social { display: flex; gap: 10px; flex-wrap: wrap; }
+.social a { border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; color: var(--soft); font-weight: 600; font-size: 14px; }
+.social a:hover { color: var(--text); text-decoration: none; border-color: currentColor; }
+
+footer .wrap > span:first-child { flex: 1 1 380px; }
+footer .social { margin-left: auto; }
