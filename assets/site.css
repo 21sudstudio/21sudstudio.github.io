@@ -327,7 +327,7 @@ footer .made-by img { width: 52px; height: 52px; border-radius: 50%; }
 .btn.disabled { opacity: 0.5; cursor: default; pointer-events: none; }
 
 /* ---- console screenshots ---- */
-.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
 .shot { margin: 0; background: rgba(17, 31, 69, 0.9); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
 .shot img { display: block; width: 100%; height: auto; transition: transform 0.2s ease; }
 .shot a:hover img { transform: scale(1.03); }
@@ -349,3 +349,20 @@ footer .made-by img { width: 52px; height: 52px; border-radius: 50%; }
 
 footer .wrap > span:first-child { flex: 1 1 380px; }
 footer .social { margin-left: auto; }
+
+/* ---- the screenshot viewer ---- */
+.lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(3, 8, 24, 0.92); display: flex; align-items: center; justify-content: center; gap: 12px; padding: 24px; }
+.lightbox[hidden] { display: none !important; }
+.lightbox figure { margin: 0; max-width: min(1280px, 100%); }
+.lightbox img { display: block; max-width: 100%; max-height: calc(100vh - 110px); border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); }
+.lightbox figcaption { color: var(--soft); text-align: center; margin-top: 10px; font-size: 15px; }
+.lightbox button { background: rgba(255, 255, 255, 0.1); border: 1px solid var(--line); color: var(--text); border-radius: 999px; width: 46px; height: 46px; font-size: 28px; line-height: 1; cursor: pointer; flex: none; }
+.lightbox button:hover { background: rgba(63, 208, 255, 0.25); }
+.lightbox .lb-close { position: absolute; top: 18px; right: 18px; }
+body.lb-open { overflow: hidden; }
+.shot a { cursor: zoom-in; }
+
+/* ---- video excerpt ---- */
+.video { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #000; max-width: 960px; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-more { margin: 14px 0 0; }

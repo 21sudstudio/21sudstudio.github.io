@@ -107,8 +107,70 @@ async function initDownloads() {
   }
 }
 
+// ---- screenshots: a viewer that closes (X, Escape, a click beside the
+// picture) and goes through the pictures with the arrows ----
+function initLightbox() {
+  const links = Array.from(document.querySelectorAll(".shots a"));
+  if (!links.length) {
+    return;
+  }
+  const box = document.createElement("div");
+  box.className = "lightbox";
+  box.hidden = true;
+  box.innerHTML = '<button type="button" class="lb-close" aria-label="Close">×</button>' +
+    '<button type="button" class="lb-prev" aria-label="Previous">‹</button>' +
+    '<figure><img alt=""><figcaption></figcaption></figure>' +
+    '<button type="button" class="lb-next" aria-label="Next">›</button>';
+  document.body.appendChild(box);
+  const img = box.querySelector("img");
+  const caption = box.querySelector("figcaption");
+  let current = 0;
+  const show = (index) => {
+    current = (index + links.length) % links.length;
+    const link = links[current];
+    img.src = link.href;
+    img.alt = link.querySelector("img").alt;
+    const lang = document.documentElement.dataset.lang;
+    const text = link.parentElement.querySelector(`figcaption [lang="${lang}"]`);
+    caption.textContent = text ? text.textContent : "";
+  };
+  const close = () => {
+    box.hidden = true;
+    document.body.classList.remove("lb-open");
+  };
+  links.forEach((link, index) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      show(index);
+      box.hidden = false;
+      document.body.classList.add("lb-open");
+    });
+  });
+  box.querySelector(".lb-close").addEventListener("click", close);
+  box.querySelector(".lb-prev").addEventListener("click", (event) => { event.stopPropagation(); show(current - 1); });
+  box.querySelector(".lb-next").addEventListener("click", (event) => { event.stopPropagation(); show(current + 1); });
+  box.addEventListener("click", (event) => {
+    if (event.target === box) {
+      close();
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (box.hidden) {
+      return;
+    }
+    if (event.key === "Escape") {
+      close();
+    } else if (event.key === "ArrowLeft") {
+      show(current - 1);
+    } else if (event.key === "ArrowRight") {
+      show(current + 1);
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initLanguage();
+  initLightbox();
   initDiscord();
   initDownloads();
 });
