@@ -117,6 +117,8 @@ function initLightbox() {
   const box = document.createElement("div");
   box.className = "lightbox";
   box.hidden = true;
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
   box.innerHTML = '<button type="button" class="lb-close" aria-label="Close">×</button>' +
     '<button type="button" class="lb-prev" aria-label="Previous">‹</button>' +
     '<figure><img alt=""><figcaption></figcaption></figure>' +
@@ -129,7 +131,8 @@ function initLightbox() {
     current = (index + links.length) % links.length;
     const link = links[current];
     img.src = link.href;
-    img.alt = link.querySelector("img").alt;
+    const thumb = link.querySelector("img");
+    img.alt = thumb ? thumb.alt : "";
     const lang = document.documentElement.dataset.lang;
     const text = link.parentElement.querySelector(`figcaption [lang="${lang}"]`);
     caption.textContent = text ? text.textContent : "";
@@ -137,6 +140,7 @@ function initLightbox() {
   const close = () => {
     box.hidden = true;
     document.body.classList.remove("lb-open");
+    links[current].focus();
   };
   links.forEach((link, index) => {
     link.addEventListener("click", (event) => {
@@ -144,6 +148,7 @@ function initLightbox() {
       show(index);
       box.hidden = false;
       document.body.classList.add("lb-open");
+      box.querySelector(".lb-close").focus();
     });
   });
   box.querySelector(".lb-close").addEventListener("click", close);
