@@ -13,8 +13,7 @@ function setLanguage(lang) {
     button.setAttribute("aria-pressed", String(button.dataset.setLang === lang));
   });
   try {
-    // the key keeps its first name: a choice already made is kept
-    localStorage.setItem("austral-lang", lang);
+    localStorage.setItem("austi-lang", lang);
   } catch (error) {
     // private window: the choice is simply not remembered
   }
@@ -23,7 +22,8 @@ function setLanguage(lang) {
 function initLanguage() {
   let lang = "en";
   try {
-    lang = localStorage.getItem("austral-lang") || "en";
+    // a choice made under the site's first name is kept
+    lang = localStorage.getItem("austi-lang") || localStorage.getItem("austral-lang") || "en";
   } catch (error) {
     lang = "en";
   }
