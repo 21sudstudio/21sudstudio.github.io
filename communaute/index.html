@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,7 +25,12 @@
 body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.65 Inter,system-ui,sans-serif;
   background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:64px 64px;background-attachment:fixed}
 a{color:#ffb070}a:hover{color:#ffd2a8}
-a:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+html[data-lang="en"] [lang="fr"],html[data-lang="fr"] [lang="en"]{display:none}
+.lang{display:inline-flex;border:1px solid var(--ln2);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mu);font:700 13px Inter,sans-serif;padding:5px 11px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--or);color:#140904}
+nav{align-items:center}
 .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
 header{position:sticky;top:0;z-index:5;background:rgba(6,18,26,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
 header .wrap{min-height:72px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
@@ -71,62 +76,63 @@ footer nav{font-size:14px}
 <body>
 <header><div class="wrap">
   <a class="brand" href="../"><img src="../assets/accueil/logo.png" alt="">21° Sud Studio</a>
-  <nav aria-label="Communauté"><a href="../">Accueil</a><a href="../austi-os/">AUSTI OS</a><a href="../austi-usb-creator/">USB Creator</a><a href="../austi-backup/">Backup</a><a href="https://discord.gg/Tw2jDEnrnD" target="_blank" rel="noopener">Discord</a></nav>
+  <nav aria-label="Communauté"><a href="../"><span lang="en">Home</span><span lang="fr">Accueil</span></a><a href="../austi-os/">AUSTI OS</a><a href="../austi-usb-creator/">USB Creator</a><a href="../austi-backup/">Backup</a><a href="https://discord.gg/Tw2jDEnrnD" target="_blank" rel="noopener">Discord</a><span class="lang" role="group" aria-label="Language"><button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="fr" aria-pressed="false">FR</button></span></nav>
 </div></header>
 
 <main>
 <section class="hero"><div class="wrap">
   <div class="txt">
-    <p class="eb">Communauté Atari VCS</p>
-    <h1>Garder l'Atari VCS en vie, ensemble.</h1>
-    <p class="lead">Atari met fin au support d'AtariOS et son Store ferme fin février 2027. Préserver les connaissances, les outils, les images système et les solutions de la communauté compte plus que jamais.</p>
-    <p class="lead" style="font-size:17px;color:var(--mu)">Le serveur Discord du studio réunit propriétaires de VCS, développeurs, moddeurs et passionnés qui veulent faire durer la console.</p>
+    <p class="eb"><span lang="en">Atari VCS community</span><span lang="fr">Communauté Atari VCS</span></p>
+    <h1><span lang="en">Keeping the Atari VCS alive, together.</span><span lang="fr">Garder l'Atari VCS en vie, ensemble.</span></h1>
+    <p class="lead"><span lang="en">As Atari phases out AtariOS support and its Store closes at the end of February 2027, preserving knowledge, tools, system images and community solutions matters more than ever.</span><span lang="fr">Atari met fin au support d'AtariOS et son Store ferme fin février 2027. Préserver les connaissances, les outils, les images système et les solutions de la communauté compte plus que jamais.</span></p>
+    <p class="lead" style="font-size:17px;color:var(--mu)"><span lang="en">The studio's Discord server brings together VCS owners, developers, modders and fans who want to keep the console going.</span><span lang="fr">Le serveur Discord du studio réunit propriétaires de VCS, développeurs, moddeurs et passionnés qui veulent faire durer la console.</span></p>
     <div class="btns">
-      <a class="btn or" href="https://discord.gg/Tw2jDEnrnD" target="_blank" rel="noopener">Rejoindre le Discord</a>
-      <a class="btn" href="../austi-os/">Découvrir AUSTI OS</a>
-      <a class="btn" href="https://www.youtube.com/@21SudStudio" target="_blank" rel="noopener">Voir sur YouTube</a>
+      <a class="btn or" href="https://discord.gg/Tw2jDEnrnD" target="_blank" rel="noopener"><span lang="en">Join the Discord</span><span lang="fr">Rejoindre le Discord</span></a>
+      <a class="btn" href="../austi-os/"><span lang="en">Discover AUSTI OS</span><span lang="fr">Découvrir AUSTI OS</span></a>
+      <a class="btn" href="https://www.youtube.com/@21SudStudio" target="_blank" rel="noopener"><span lang="en">Watch on YouTube</span><span lang="fr">Voir sur YouTube</span></a>
     </div>
   </div>
   <div class="art">
     <img class="logo" src="../assets/img/logo-austi-os.webp" alt="AUSTI OS" width="560" height="560">
-    <img class="austi" src="../assets/img/austi-gamer.webp" alt="Austi, la mascotte d'AUSTI OS" width="512" height="512">
+    <img class="austi" src="../assets/img/austi-gamer.webp" alt="Austi, AUSTI OS mascot" width="512" height="512">
   </div>
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <p class="eb">Le projet</p>
-  <h2>Préserver, documenter, améliorer, partager.</h2>
+  <p class="eb"><span lang="en">The project</span><span lang="fr">Le projet</span></p>
+  <h2><span lang="en">Preserve, document, improve, share.</span><span lang="fr">Préserver, documenter, améliorer, partager.</span></h2>
   <div class="grid4">
-    <div><span class="n">01</span><h3>Préserver</h3><p>Les jeux, les images système et les outils, mis à l'abri.</p></div>
-    <div><span class="n">02</span><h3>Documenter</h3><p>Le fonctionnement de la console, expliqué pour tous.</p></div>
-    <div><span class="n">03</span><h3>Améliorer</h3><p>AUSTI OS, les manettes, les applications : la VCS continue.</p></div>
-    <div><span class="n">04</span><h3>Partager</h3><p>Des outils gratuits et de l'entraide, avec toute la communauté.</p></div>
+    <div><span class="n">01</span><h3><span lang="en">Preserve</span><span lang="fr">Préserver</span></h3><p><span lang="en">Games, system images and tools, kept safe.</span><span lang="fr">Les jeux, les images système et les outils, mis à l'abri.</span></p></div>
+    <div><span class="n">02</span><h3><span lang="en">Document</span><span lang="fr">Documenter</span></h3><p><span lang="en">How the console works, written down for everyone.</span><span lang="fr">Le fonctionnement de la console, expliqué pour tous.</span></p></div>
+    <div><span class="n">03</span><h3><span lang="en">Improve</span><span lang="fr">Améliorer</span></h3><p><span lang="en">AUSTI OS, the controllers, the apps: the VCS goes on.</span><span lang="fr">AUSTI OS, les manettes, les applications : la VCS continue.</span></p></div>
+    <div><span class="n">04</span><h3><span lang="en">Share</span><span lang="fr">Partager</span></h3><p><span lang="en">Free tools and help, with the whole community.</span><span lang="fr">Des outils gratuits et de l'entraide, avec toute la communauté.</span></p></div>
   </div>
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <p class="eb">Ce qui en est sorti</p>
-  <h2>Des outils gratuits pour la VCS.</h2>
+  <p class="eb"><span lang="en">What came out of it</span><span lang="fr">Ce qui en est sorti</span></p>
+  <h2><span lang="en">Free tools for the VCS.</span><span lang="fr">Des outils gratuits pour la VCS.</span></h2>
   <div class="projets">
-    <a class="carte" href="../austi-os/"><img src="../assets/img/logo-austi-os.webp" alt="" width="64" height="64"><h3>AUSTI OS</h3><p>Save Our System : le système communautaire et gratuit de l'Atari VCS, avec de nouveaux thèmes, une boutique qui reste sur votre console et toutes les manettes.</p><span class="go">Découvrir →</span></a>
-    <a class="carte" href="../austi-os/#companion"><img src="../assets/img/logo-austi-companion.webp" alt="" width="64" height="64"><h3>AUSTI COMPANION</h3><p>Votre téléphone comme télécommande de la console : pavé tactile, clavier et manette. Inclus dans AUSTI OS.</p><span class="go">Découvrir →</span></a>
-    <a class="carte" href="../austi-usb-creator/"><img src="../assets/img/icon-creator.png" alt="" width="64" height="64"><h3>AUSTI USB CREATOR</h3><p>Préparez votre clé d'installation ou de mise à jour. Windows, Linux et macOS.</p><span class="go">Télécharger →</span></a>
-    <a class="carte" href="../austi-backup/"><img src="../assets/img/icon-backup.png" alt="" width="64" height="64"><h3>AUSTI BACKUP</h3><p>Sauvegardez les jeux du Store Atari VCS que vous possédez. Bientôt disponible.</p><span class="go">En savoir plus →</span></a>
+    <a class="carte" href="../austi-os/"><img src="../assets/img/logo-austi-os.webp" alt="" width="64" height="64"><h3>AUSTI OS</h3><p><span lang="en">Save Our System: the free community system for the Atari VCS, with new themes, a Store that stays on your console and every controller.</span><span lang="fr">Save Our System : le système communautaire et gratuit de l'Atari VCS, avec de nouveaux thèmes, une boutique qui reste sur votre console et toutes les manettes.</span></p><span class="go"><span lang="en">Discover →</span><span lang="fr">Découvrir →</span></span></a>
+    <a class="carte" href="../austi-os/#companion"><img src="../assets/img/logo-austi-companion.webp" alt="" width="64" height="64"><h3>AUSTI COMPANION</h3><p><span lang="en">Your phone as the console's remote: touchpad, keyboard and controller. Included in AUSTI OS.</span><span lang="fr">Votre téléphone comme télécommande de la console : pavé tactile, clavier et manette. Inclus dans AUSTI OS.</span></p><span class="go"><span lang="en">Discover →</span><span lang="fr">Découvrir →</span></span></a>
+    <a class="carte" href="../austi-usb-creator/"><img src="../assets/img/icon-creator.png" alt="" width="64" height="64"><h3>AUSTI USB CREATOR</h3><p><span lang="en">Make your installation key or an update key. Windows, Linux and macOS.</span><span lang="fr">Préparez votre clé d'installation ou de mise à jour. Windows, Linux et macOS.</span></p><span class="go"><span lang="en">Download →</span><span lang="fr">Télécharger →</span></span></a>
+    <a class="carte" href="../austi-backup/"><img src="../assets/img/icon-backup.png" alt="" width="64" height="64"><h3>AUSTI BACKUP</h3><p><span lang="en">Back up the Atari VCS Store games you own. Coming soon.</span><span lang="fr">Sauvegardez les jeux du Store Atari VCS que vous possédez. Bientôt disponible.</span></p><span class="go"><span lang="en">Learn more →</span><span lang="fr">En savoir plus →</span></span></a>
   </div>
 </div></section>
 
 <section class="sec"><div class="wrap">
   <div class="studio">
-    <div><p class="eb" style="margin:0">Derrière le projet</p><h3 style="font-size:28px;margin-top:10px">21° Sud Studio</h3>
-      <p>Un studio indépendant qui crée des jeux nés des îles de l'océan Indien et du Pacifique, d'abord pour l'Atari VCS, puis pour Steam.</p></div>
-    <a class="btn" href="../#studio">Voir les jeux du studio</a>
+    <div><p class="eb" style="margin:0"><span lang="en">Behind the project</span><span lang="fr">Derrière le projet</span></p><h3 style="font-size:28px;margin-top:10px">21° Sud Studio</h3>
+      <p><span lang="en">An independent studio making games born from the islands of the Indian Ocean and the Pacific, first for the Atari VCS, then for Steam.</span><span lang="fr">Un studio indépendant qui crée des jeux nés des îles de l'océan Indien et du Pacifique, d'abord pour l'Atari VCS, puis pour Steam.</span></p></div>
+    <a class="btn" href="../#studio"><span lang="en">See the studio's games</span><span lang="fr">Voir les jeux du studio</span></a>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <span>Atari et VCS sont des marques de leurs propriétaires ; AUSTI OS n'est pas édité par Atari.</span>
-  <nav aria-label="21° Sud Studio"><a href="https://discord.gg/Tw2jDEnrnD" target="_blank" rel="noopener">Discord</a><a href="https://www.youtube.com/@21SudStudio" target="_blank" rel="noopener">YouTube</a><a href="https://github.com/21sudstudio" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@21sudstudio.com">Contact</a><a href="../confidentialite/">Confidentialité</a></nav>
+  <span><span lang="en">Atari and VCS are trademarks of their owners; AUSTI OS is not made by Atari.</span><span lang="fr">Atari et VCS sont des marques de leurs propriétaires ; AUSTI OS n'est pas édité par Atari.</span></span>
+  <nav aria-label="21° Sud Studio"><a href="https://discord.gg/Tw2jDEnrnD" target="_blank" rel="noopener">Discord</a><a href="https://www.youtube.com/@21SudStudio" target="_blank" rel="noopener">YouTube</a><a href="https://github.com/21sudstudio" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@21sudstudio.com">Contact</a><a href="../confidentialite/"><span lang="en">Privacy</span><span lang="fr">Confidentialité</span></a></nav>
 </div></footer>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>
