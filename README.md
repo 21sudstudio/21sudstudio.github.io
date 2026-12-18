@@ -1,8 +1,11 @@
-# AUSTI OS Tools
+# 21° Sud Studio
 
-The website of the AUSTI OS community tools: https://21sudstudio.com
+Le site https://21sudstudio.com
 
-- `index.html`: the tools
+- `index.html` : accueil (services, produits, studio de jeux), intro vidéo dans `assets/accueil/`
+- `assets/bulle-assistant.js` : bulle « Assistant IA de 21° Sud Studio », reliée à la passerelle du Mac mini (Tailscale Funnel)
+- `confidentialite/` : politique de confidentialité
+- `communaute/` : outils de la communauté Atari VCS (ancien accueil)
 - `backup/`: AUSTI BACKUP
 - `usb-creator/`: AUSTI USB CREATOR
 

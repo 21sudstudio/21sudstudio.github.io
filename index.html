@@ -1,176 +1,206 @@
-<!doctype html>
-<html lang="en" data-lang="en">
+<!DOCTYPE html>
+<html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>21° Sud Studio</title>
-  <meta name="description" content="21° Sud Studio, an independent video game studio from Réunion Island, and its Atari VCS special: AUSTI OS and its free tools.">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="21° Sud Studio">
-  <meta property="og:title" content="21° Sud Studio">
-  <meta property="og:description" content="Apps and video games inspired by Réunion, Mauritius and Tahiti, and the Atari VCS Preservation & Community Project.">
-  <link rel="canonical" href="https://21sudstudio.com/">
-  <meta property="og:url" content="https://21sudstudio.com/">
-  <meta property="og:image" content="https://21sudstudio.com/assets/img/og-studio.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0b2027">
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/studio.css">
-  <script src="assets/site.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21° Sud Studio — Informatique connectée, sécurité, IA et jeux vidéo</title>
+
+<meta name="description" content="Sécurité, infrastructure, téléphonie augmentée, conseil et IA, sites et applications : plus de 20 ans de terrain, à distance et en horaires décalés. Produits logiciels et studio de jeux.">
+<link rel="canonical" href="https://21sudstudio.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="21° Sud Studio">
+<meta property="og:title" content="21° Sud Studio — Votre informatique, connectée de bout en bout">
+<meta property="og:description" content="Sécurité, infrastructure, téléphonie augmentée, conseil et IA, sites et applications. Produits logiciels et studio de jeux.">
+<meta property="og:url" content="https://21sudstudio.com/">
+<meta property="og:image" content="https://21sudstudio.com/assets/accueil/intro-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06121a">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#06121a}
+*{box-sizing:border-box}
+a{color:#ffb070}a:hover{color:#ffd2a8}
+.pg{--bg:#06121a;--s1:#0a1c24;--s2:#0f2730;--ln:rgba(214,232,236,.10);--ln2:rgba(214,232,236,.20);--tx:#eef4f3;--mu:#a3b6b9;--or:#ff8a3d;--sd:#f6c15c;--tl:#4fd1c5;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;min-height:100vh;background-image:linear-gradient(rgba(214,232,236,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(214,232,236,.035) 1px,transparent 1px);background-size:64px 64px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.hd{position:sticky;top:0;z-index:9;background:rgba(6,18,26,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.hd .wrap{min-height:72px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--tx);text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px;letter-spacing:-.01em}
+.brand img{width:40px;height:40px;border-radius:50%}
+.nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin-left:auto;align-items:center;font-size:15px;font-weight:500}
+.nav a{color:var(--mu);text-decoration:none}.nav a:hover{color:var(--tx)}
+.nav a.on{color:var(--tx);box-shadow:inset 0 -2px 0 var(--or)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--or);color:#140904;text-decoration:none;padding:14px 24px;border-radius:999px;font-weight:700;font-size:16px;border:0}
+.btn:hover{background:#ffa463;color:#140904}
+.btn.sm{padding:10px 18px;font-size:14px}
+.ghost{display:inline-flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;padding:13px 24px;border-radius:999px;border:1px solid var(--ln2);font-weight:600;font-size:16px}
+.ghost:hover{border-color:var(--tx);color:var(--tx)}
+.mono{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}
+.eb{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--sd);margin:0 0 18px;display:flex;gap:12px;align-items:center}
+.eb:before{content:'';width:28px;height:1px;background:var(--sd)}
+.d1{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(48px,6.6vw,96px);line-height:.98;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.d2{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(36px,4.2vw,58px);line-height:1.04;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.d3{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-.015em;margin:0}
+.lead{font-size:20px;line-height:1.55;color:#c9d6d7;max-width:640px;margin:26px 0 0}
+.mu{color:var(--mu)}
+.hl{background:linear-gradient(90deg,var(--or),var(--sd));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec{padding:112px 0;border-top:1px solid var(--ln)}
+.card{background:rgba(10,28,36,.86);border:1px solid var(--ln);border-radius:22px;padding:30px;position:relative;overflow:hidden;transition:border-color .2s}
+.card:hover{border-color:var(--ln2)}
+a.card,.card.nolink{color:var(--tx);text-decoration:none;display:flex;flex-direction:column;gap:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ln2);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:#d7e3e4;background:rgba(6,18,26,.6)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--tl);box-shadow:0 0 0 4px rgba(79,209,197,.15)}
+.dot.or{background:var(--or);box-shadow:0 0 0 4px rgba(255,138,61,.15)}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s6{grid-column:span 6}
+@media (max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.s2,.s3,.s4,.s6{grid-column:span 2}}
+.flow li{animation:fin 6.6s infinite}
+@keyframes fin{0%,100%{opacity:.62}8%,30%{opacity:1}}
+.flow .dot{animation:pl 6.6s infinite;animation-delay:inherit}
+@keyframes pl{0%,100%{box-shadow:0 0 0 4px rgba(79,209,197,.12)}10%{box-shadow:0 0 0 9px rgba(79,209,197,.28)}}
+.mq{overflow:hidden;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);background:rgba(10,28,36,.6)}
+.mq .tr{display:flex;gap:56px;padding:22px 0;width:max-content;animation:mq 38s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq span{font-family:'Space Grotesk',sans-serif;font-size:22px;color:#cfdcdc;white-space:nowrap;display:flex;align-items:center;gap:56px}
+.mq span:after{content:'✦';color:var(--or);font-size:14px}
+.pill4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:22px;overflow:hidden}
+@media (max-width:900px){.pill4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pill4>div{background:var(--s1);padding:28px}
+.num{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:52px;letter-spacing:-.03em;line-height:1;white-space:nowrap;margin:0}
+.ui{background:#08171e;border:1px solid var(--ln2);border-radius:16px;font-size:13px;overflow:hidden}
+.ui .bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--ln)}
+.ui .bar i{width:9px;height:9px;border-radius:50%;background:#28414a;display:block}
+.ft{border-top:1px solid var(--ln);padding:56px 0 40px;color:var(--mu);font-size:15px}
+.ft a{color:var(--mu)}
+details{border-bottom:1px solid var(--ln);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary:after{content:'+';color:var(--or);font-size:22px;line-height:1}
+details[open] summary:after{content:'–'}
+
+.grain{position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero{position:relative;background:#070d1f;overflow:hidden}
+.hero .media{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.hero .scrim{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;background:linear-gradient(180deg,rgba(6,40,52,0) 52%,rgba(6,40,52,.62) 100%);pointer-events:none}
+.pill{position:absolute;top:22px;left:50%;transform:translateX(-50%);z-index:20;width:min(1120px,calc(100% - 32px));display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:8px 8px 8px 14px;border-radius:999px;background:rgba(9,18,40,.42);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.pill .brand{font-size:17px}.pill .brand img{width:34px;height:34px}
+.pill .nav{font-size:14.5px;gap:6px 24px}.pill .nav a{color:rgba(255,255,255,.78)}.pill .nav a:hover{color:#fff}
+.band{position:relative;margin-top:calc(-1 * clamp(110px,14.5vw,190px));padding:0 24px 104px;text-align:center}
+.band:before{content:'';position:absolute;left:0;right:0;top:clamp(110px,14.5vw,190px);bottom:0;background:linear-gradient(180deg,#123f49 0%,#0c2a36 38%,#06121a 100%);animation:sea 1.9s .35s ease-out backwards}
+.band>*{position:relative}
+@keyframes sea{from{opacity:0}}
+.h1x{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(40px,5.4vw,72px);line-height:1.04;letter-spacing:-.04em;margin:0 auto;max-width:1000px;color:#fff;text-shadow:0 14px 38px rgba(0,30,40,.35)}
+.h1x span{display:block}@media(min-width:900px){.h1x span{white-space:nowrap}}.h1x .lt{color:rgba(255,255,255,.66)}
+.sub{font-size:19px;line-height:1.55;color:rgba(255,255,255,.84);max-width:640px;margin:26px auto 0;text-shadow:0 2px 18px rgba(0,0,0,.3)}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(26px);filter:blur(10px)}}
+.glass{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;padding:13px 24px;border-radius:999px;font-weight:600;font-size:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px)}
+.glass:hover{background:rgba(255,255,255,.16);color:#fff}
+.live{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.75)}
+.live i{width:8px;height:8px;border-radius:50%;background:#ff8a3d;display:block;animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,138,61,.5)}50%{box-shadow:0 0 0 7px rgba(255,138,61,0)}}
+.big{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(48px,7vw,104px);line-height:.98;letter-spacing:-.045em;margin:0}
+.big .lt{color:rgba(238,244,243,.45)}
+@media (prefers-reduced-motion:reduce){.rise,.band:before,.live i,.mq .tr,.flow li,.flow .dot{animation:none!important}}
+</style>
+
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap">
-      <a class="brand" href="./"><img src="assets/img/logo-21sud-studio.webp" alt="">21° Sud</a>
-      <nav class="nav">
-        <a href="./" aria-current="page" class="hide-small">21° Sud Studio</a>
-        <a href="austi-os/">AUSTI OS</a>
-        <a href="austi-backup/" class="hide-small">Austi Backup</a>
-        <a href="austi-usb-creator/" class="hide-small">Austi USB Creator</a>
-        <span class="lang" role="group" aria-label="Language">
-          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-          <button type="button" data-set-lang="fr" aria-pressed="false">FR</button>
-        </span>
-      </nav>
-    </div>
-  </header>
 
-  <main>
-    <section class="hero">
-      <div class="wrap">
-        <div>
-          <h1>
-            <span lang="en">Three islands, one latitude.</span>
-            <span lang="fr">Trois îles, une même latitude.</span>
-          </h1>
-          <p class="lead">
-            <span lang="en">21° Sud imagines and offers apps that meet your needs, and video games where the legends and landscapes of Réunion, Mauritius and Tahiti meet.</span>
-            <span lang="fr">21° Sud imagine et propose des applications qui répondent à vos besoins, des jeux vidéo où se répondent les légendes et les paysages de La Réunion, de Maurice et de Tahiti.</span>
-          </p>
-          <div class="buttons">
-            <a class="btn lava" href="#atari-vcs"><span lang="en">Atari VCS special</span><span lang="fr">Spécial Atari VCS</span></a>
-            <a class="btn line" href="#studio"><span lang="en">The studio</span><span lang="fr">Le studio</span></a>
-          </div>
-        </div>
-        <img class="medallion" src="assets/img/logo-21sud-studio.webp" alt="21° Sud Studio" width="360" height="360">
-      </div>
-    </section>
-    <div class="islands-strip"><span lang="en">Réunion · Mauritius · Tahiti</span><span lang="fr">La Réunion · Maurice · Tahiti</span></div>
+<div class="pg" style="position:relative"><div class="grain" aria-hidden="true"></div>
+<section class="hero">
+<video class="media" autoplay muted playsinline preload="auto" poster="assets/accueil/intro-poster.jpg" aria-label="Le logo de 21° Sud Studio sort de la mer, tandis qu'un trait de lave dessine le relief de Tahiti, de La Réunion et de Maurice"><source src="assets/accueil/intro.webm" type="video/webm"><source src="assets/accueil/intro.mp4" type="video/mp4"></video>
+<div class="scrim"></div>
+<header class="pill"><a class="brand" href="./"><img src="assets/accueil/logo.png" alt="">21° Sud Studio</a>
+<nav class="nav" aria-label="Navigation principale"><a href="#services">Services</a><a href="#produits">Produits</a><a href="#studio">Studio</a><a href="#communaute">Communauté</a><a href="#apropos">À propos</a><a class="btn sm" href="https://calendly.com/21sudstudio/30min" target="_blank" rel="noopener" style="color:#140904">Demander un diagnostic</a></nav></header>
+<div class="band">
+<h1 class="h1x"><span class="rise" style="animation-delay:2.3s">Votre informatique,</span><span class="lt rise" style="animation-delay:2.45s">connectée de bout en bout.</span></h1>
+<p class="sub rise" style="animation-delay:2.7s">Plus de 20 ans de terrain en sécurité, réseaux et téléphonie, et les technologies d'aujourd'hui, IA et automatisation en tête, que j'utilise chaque jour dans mes propres produits.</p>
+<div class="rise" style="animation-delay:2.9s;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px"><a class="btn" href="https://calendly.com/21sudstudio/30min" target="_blank" rel="noopener">Demander un diagnostic <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="glass" href="#services">Voir les services</a></div>
+<div class="rise" style="animation-delay:3.1s;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:34px"><span class="live"><i></i>Disponible pour de nouveaux projets</span><span class="live" style="gap:8px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>À distance, en horaires décalés si besoin</span></div>
+</div>
+</section>
+<div class="mq" aria-label="Secteurs d'expérience"><div class="tr"><span>Industrie internationale</span><span>Nucléaire</span><span>Éducation nationale</span><span>Milieu hospitalier</span><span>ESN et intégrateurs</span><span>Opérateur télécom</span><span>Collectivités</span><span>Industrie internationale</span><span>Nucléaire</span><span>Éducation nationale</span><span>Milieu hospitalier</span><span>ESN et intégrateurs</span><span>Opérateur télécom</span><span>Collectivités</span></div></div>
+<section id="services" class="sec" style="border-top:0"><div class="wrap">
+<div style="display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between;margin-bottom:44px"><div style="flex:1 1 560px;min-width:0"><p class="eb">Services</p><h2 class="d2">Six expertises, un seul interlocuteur.</h2></div></div>
+<div class="bento"><div class="card nolink s3" style="min-height:230px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--sd)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h3 class="d3" style="margin-top:6px">Sécurité et audit</h3><p style="margin:0;color:var(--mu)">Diagnostic, audit, durcissement et surveillance continue, avec des rapports clairs pour la direction.</p></div><div class="card nolink s3" style="min-height:230px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--sd)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg><h3 class="d3" style="margin-top:6px">Infrastructure et infogérance</h3><p style="margin:0;color:var(--mu)">Serveurs, réseau et sauvegardes supervisés, documentés et maintenus automatiquement, à distance.</p></div><div class="card nolink s4" style="min-height:230px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--sd)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg><h3 class="d3" style="margin-top:6px">Téléphonie augmentée</h3><p style="margin:0;color:var(--mu)">Chaque appel transcrit, résumé et relié à vos mails, votre agenda, votre stock et votre CRM, pour déclencher automatiquement la suite.</p></div><div class="card nolink s2" style="min-height:230px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--sd)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><h3 class="d3" style="margin-top:6px">Conseil, DSI et IA</h3><p style="margin:0;color:var(--mu)">DSI à temps partagé, intégration de l&#x27;IA, automatisation et agents IA sous contrôle humain.</p></div><div class="card nolink s3" style="min-height:230px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--sd)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg><h3 class="d3" style="margin-top:6px">Sites et applications</h3><p style="margin:0;color:var(--mu)">Sites web nouvelle génération conçus avec l&#x27;IA, applications métiers connectées à vos outils.</p></div><div class="card nolink s3" style="min-height:230px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--sd)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M10 8.5l4 1.5-4 1.5z"/></svg><h3 class="d3" style="margin-top:6px">Formation à distance</h3><p style="margin:0;color:var(--mu)">Cybersécurité, téléphonie, outils déployés et usage de l&#x27;IA, en visioconférence et sur vos propres outils.</p></div></div>
+</div></section>
+<section class="sec"><div class="wrap">
+<p class="eb">Le fil rouge</p><h2 class="d2" style="max-width:900px;margin-bottom:40px">Tout peut être connecté, analysé, documenté et automatisé.</h2>
+<div class="pill4"><div><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--tl)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.66 0l3-3a4 4 0 00-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 00-5.66 0l-3 3a4 4 0 005.66 5.66l1-1"/></svg><span class="mono" style="color:var(--tx)">Connecté</span></div><p style="margin:0;color:#c9d6d7;font-size:16px">Téléphonie, mails, agenda, CRM, stock et supervision reliés entre eux.</p></div><div><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--tl)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="mono" style="color:var(--tx)">Analysé</span></div><p style="margin:0;color:#c9d6d7;font-size:16px">Appels, journaux et usages transformés en indicateurs utiles.</p></div><div><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--tl)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span class="mono" style="color:var(--tx)">Documenté</span></div><p style="margin:0;color:#c9d6d7;font-size:16px">Comptes rendus, inventaires et procédures tenus à jour sans effort.</p></div><div><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--tl)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span class="mono" style="color:var(--tx)">Automatisé</span></div><p style="margin:0;color:#c9d6d7;font-size:16px">Les tâches répétitives confiées à des automatismes et à l&#x27;IA, sous contrôle humain.</p></div></div>
+<div class="card" style="margin-top:22px;padding:30px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;border-color:rgba(79,209,197,.28)"><p class="d3" style="flex:1 1 320px;margin:0">L'IA accélère. L'expert décide.</p><p style="flex:2 1 480px;margin:0;color:#c9d6d7">Je conçois l'architecture et les choix techniques, l'IA m'assiste pour le code, les automatismes et la documentation, et je vérifie tout avant que cela touche votre production. Aucune donnée de votre entreprise n'est confiée à une IA sans votre accord.</p></div>
+</div></section>
+<section id="telephonie" class="sec"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div style="flex:999 1 560px;min-width:0">
+<p class="eb">Téléphonie augmentée</p>
+<h2 class="big">Un appel.<br><span class="lt">Six actions.</span></h2>
+<p class="lead">Pendant que vous raccrochez, l'appel est transcrit et résumé, le stock est vérifié, le rendez-vous posé dans l'agenda et la fiche client mise à jour. C'est l'idée qui guide chaque service : tout ce qui peut être relié l'est.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:30px"><span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--sd)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.66 0l3-3a4 4 0 00-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 00-5.66 0l-3 3a4 4 0 005.66 5.66l1-1"/></svg>Connecté</span><span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--sd)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analysé</span><span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--sd)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Documenté</span><span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--sd)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Automatisé</span></div>
+</div>
+<div style="flex:1 1 420px;min-width:0"><div class="card" style="padding:26px;background:rgba(8,23,30,.92)">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px"><span class="mono" style="color:var(--tx)">Un appel · six actions</span><span class="chip"><span class="dot"></span>En direct</span></div>
+<ol class="flow" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;position:relative"><li style="display:grid;grid-template-columns:56px 18px 1fr;gap:12px;align-items:start;animation-delay:0.00s"><span class="mono" style="font-size:12px;padding-top:3px">14:02</span><span class="dot" style="margin-top:7px"></span><span><span style="display:block;font-weight:600;font-size:15px">Appel entrant</span><span style="display:block;color:var(--mu);font-size:14px">Mme Payet · client depuis 2021</span></span></li><li style="display:grid;grid-template-columns:56px 18px 1fr;gap:12px;align-items:start;animation-delay:1.10s"><span class="mono" style="font-size:12px;padding-top:3px">14:06</span><span class="dot" style="margin-top:7px"></span><span><span style="display:block;font-weight:600;font-size:15px">Transcription et résumé</span><span style="display:block;color:var(--mu);font-size:14px">« Commande de 12 cartons, livraison jeudi si possible »</span></span></li><li style="display:grid;grid-template-columns:56px 18px 1fr;gap:12px;align-items:start;animation-delay:2.20s"><span class="mono" style="font-size:12px;padding-top:3px">14:06</span><span class="dot" style="margin-top:7px"></span><span><span style="display:block;font-weight:600;font-size:15px">Ressenti</span><span style="display:block;color:var(--mu);font-size:14px">Satisfait · demande urgente</span></span></li><li style="display:grid;grid-template-columns:56px 18px 1fr;gap:12px;align-items:start;animation-delay:3.30s"><span class="mono" style="font-size:12px;padding-top:3px">14:06</span><span class="dot or" style="margin-top:7px"></span><span><span style="display:block;font-weight:600;font-size:15px">Stock vérifié</span><span style="display:block;color:var(--mu);font-size:14px">12 disponibles, réservés automatiquement</span></span></li><li style="display:grid;grid-template-columns:56px 18px 1fr;gap:12px;align-items:start;animation-delay:4.40s"><span class="mono" style="font-size:12px;padding-top:3px">14:07</span><span class="dot or" style="margin-top:7px"></span><span><span style="display:block;font-weight:600;font-size:15px">Agenda</span><span style="display:block;color:var(--mu);font-size:14px">Livraison planifiée jeudi 9 h</span></span></li><li style="display:grid;grid-template-columns:56px 18px 1fr;gap:12px;align-items:start;animation-delay:5.50s"><span class="mono" style="font-size:12px;padding-top:3px">14:07</span><span class="dot or" style="margin-top:7px"></span><span><span style="display:block;font-weight:600;font-size:15px">Fiche client et e-mail</span><span style="display:block;color:var(--mu);font-size:14px">Compte rendu ajouté, confirmation envoyée</span></span></li></ol>
+<p class="mono" style="margin:20px 0 0;font-size:11.5px;text-transform:none;letter-spacing:0">Exemple illustratif · téléphonie reliée au CRM, au stock et à l'agenda</p>
+</div></div>
+</div></section>
+<section id="produits" class="sec"><div class="wrap">
+<div style="display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between;margin-bottom:44px"><div style="flex:1 1 560px;min-width:0"><p class="eb">Produits</p><h2 class="d2">Des logiciels nés du terrain.</h2></div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:22px"><div class="card nolink" style="padding:32px;gap:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="d2" style="font-size:40px">Ti Kozé</span><span class="chip"><span class="dot or"></span>En développement</span></div><p style="margin:0;color:#c9d6d7">La téléphonie qui comprend vos appels.</p><div class="ui"><div class="bar"><i></i><i></i><i></i><span class="mono" style="margin-left:10px;font-size:11px">Ti Kozé · Ligne 0262 XX XX 01</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px">
+<div style="background:#0c2129;border:1px solid var(--ln);border-radius:10px;padding:12px"><span class="mono" style="font-size:10.5px">Fiche de la ligne</span><p style="margin:6px 0 2px;font-weight:600">Accueil cabinet</p><p style="margin:0;color:var(--mu);font-size:12px">File « Secrétariat » · 3 agents · SVI 2 choix</p>
+<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:12px"><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i></div><p class="mono" style="font-size:10px;margin:8px 0 0;text-transform:none;letter-spacing:0">Carte horaire de l'année · ouvert / fermé</p></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="background:rgba(255,138,61,.12);border:1px solid rgba(255,138,61,.4);border-radius:10px;padding:10px 12px"><span class="mono" style="color:var(--or);font-size:10.5px">Vigie · alerte</span><p style="margin:4px 0 0;font-size:12.5px">Appelant insistant : 3 appels en 20 min, non rappelé.</p></div>
+<div style="background:#0c2129;border:1px solid var(--ln);border-radius:10px;padding:10px 12px"><span class="mono" style="font-size:10.5px">Résumé de l'appel</span><p style="margin:4px 0 0;font-size:12.5px;color:#c9d6d7">Demande de rendez-vous mardi matin, proposé 9 h 30.</p></div>
+<div style="background:#0c2129;border:1px solid var(--ln);border-radius:10px;padding:10px 12px"><span class="mono" style="font-size:10.5px">Simulateur</span><p style="margin:4px 0 0;font-size:12.5px;color:#c9d6d7">Samedi 10 h → accueil → file Secrétariat → débordement répondeur</p></div>
+</div></div></div></div><div class="card nolink" style="padding:32px;gap:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="d2" style="font-size:40px">SysHub</span><span class="chip"><span class="dot "></span>Disponible</span></div><p style="margin:0;color:#c9d6d7">Fini le stock suivi dans un tableur.</p><div class="ui"><div class="bar"><i></i><i></i><i></i><span class="mono" style="margin-left:10px;font-size:11px">SysHub · Tableau de bord</span></div>
+<div style="padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+<div style="background:#0c2129;border:1px solid var(--ln);border-radius:10px;padding:10px 12px"><span class="mono" style="font-size:10.5px">Articles</span><p class="num" style="font-size:26px;margin:4px 0 0">1 248</p></div>
+<div style="background:#0c2129;border:1px solid var(--ln);border-radius:10px;padding:10px 12px"><span class="mono" style="font-size:10.5px">Mouvements</span><p class="num" style="font-size:26px;margin:4px 0 0">86</p></div>
+<div style="background:rgba(255,138,61,.12);border:1px solid rgba(255,138,61,.4);border-radius:10px;padding:10px 12px"><span class="mono" style="font-size:10.5px;color:var(--or)">Alertes</span><p class="num" style="font-size:26px;margin:4px 0 0">2</p></div>
+</div>
+<table style="width:100%;border-collapse:collapse;font-size:12.5px"><thead><tr class="mono" style="font-size:10.5px"><th style="text-align:left;padding:6px 10px;font-weight:500">Article</th><th style="text-align:left;padding:6px 10px;font-weight:500">Site</th><th style="text-align:right;padding:6px 10px;font-weight:500">Qté</th><th style="text-align:left;padding:6px 10px;font-weight:500">État</th></tr></thead><tbody><tr><td style="padding:8px 10px;border-top:1px solid var(--ln)">Carton 40×30</td><td style="padding:8px 10px;border-top:1px solid var(--ln);color:var(--mu)">Entrepôt Sud</td><td style="padding:8px 10px;border-top:1px solid var(--ln);text-align:right">12</td><td style="padding:8px 10px;border-top:1px solid var(--ln)"><span class="chip" style="font-size:11px;padding:2px 9px;">OK</span></td></tr><tr><td style="padding:8px 10px;border-top:1px solid var(--ln)">Toner noir</td><td style="padding:8px 10px;border-top:1px solid var(--ln);color:var(--mu)">Siège</td><td style="padding:8px 10px;border-top:1px solid var(--ln);text-align:right">2</td><td style="padding:8px 10px;border-top:1px solid var(--ln)"><span class="chip" style="font-size:11px;padding:2px 9px;border-color:rgba(255,138,61,.5);color:#ffb070">Seuil atteint</span></td></tr><tr><td style="padding:8px 10px;border-top:1px solid var(--ln)">Switch 24 ports</td><td style="padding:8px 10px;border-top:1px solid var(--ln);color:var(--mu)">Stock IT</td><td style="padding:8px 10px;border-top:1px solid var(--ln);text-align:right">5</td><td style="padding:8px 10px;border-top:1px solid var(--ln)"><span class="chip" style="font-size:11px;padding:2px 9px;">OK</span></td></tr><tr><td style="padding:8px 10px;border-top:1px solid var(--ln)">Licence bureautique</td><td style="padding:8px 10px;border-top:1px solid var(--ln);color:var(--mu)">Parc</td><td style="padding:8px 10px;border-top:1px solid var(--ln);text-align:right">0</td><td style="padding:8px 10px;border-top:1px solid var(--ln)"><span class="chip" style="font-size:11px;padding:2px 9px;border-color:rgba(255,138,61,.5);color:#ffb070">Seuil atteint</span></td></tr></tbody></table>
+<p class="mono" style="font-size:10px;margin:0;padding:10px 12px;text-transform:none;letter-spacing:0">Données d'exemple</p></div></div></div>
+</div></section>
+<section id="apropos" class="sec"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:56px">
+<div style="flex:1 1 400px;min-width:0"><p class="eb">À propos</p><h2 class="d2">Plus de 20 ans, de l'industrie internationale à l'hôpital.</h2>
+<p class="lead" style="font-size:18px">Administrateur réseau et systèmes, chef de projet, formateur, responsable technique puis directeur technique d'un opérateur télécom et ESN : j'ai travaillé pour des groupes industriels internationaux, le secteur nucléaire, le milieu hospitalier et des ESN. Et je reste à jour : l'IA, l'automatisation et les API font partie de mon quotidien, jusque dans les logiciels et les jeux que je développe. 21° Sud Studio met tout cela à votre service, en direct.</p></div>
+<div style="flex:1 1 480px;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))" class="pill4">
+<div><p class="num">20+</p><p style="margin:8px 0 0;color:var(--mu);font-size:15px">ans en réseaux, systèmes et télécoms</p></div>
+<div><p class="num">≈ 2 000</p><p style="margin:8px 0 0;color:var(--mu);font-size:15px">clients servis par l'équipe technique que j'ai dirigée</p></div>
+<div><p class="num">≈ 300</p><p style="margin:8px 0 0;color:var(--mu);font-size:15px">postes IP déployés pour une collectivité</p></div>
+<div><p class="num">≈ 1 000</p><p style="margin:8px 0 0;color:var(--mu);font-size:15px">utilisateurs formés en milieu hospitalier</p></div>
+</div>
+</div></section>
+<section id="studio" class="sec"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:22px">
+<div class="card nolink" style="padding:0;gap:0"><img src="assets/accueil/fournaise.webp" alt="Fournaise Command : le volcan en éruption au-dessus d'un village côtier, un canon à eau sur la falaise" style="width:100%;aspect-ratio:1376/768;object-fit:cover;display:block"><div style="padding:30px;display:flex;flex-direction:column;gap:12px"><p class="eb" style="margin:0">Studio de jeux</p><h2 class="d2" style="font-size:36px">Des jeux nés des îles.</h2><p style="margin:0;color:var(--mu)">Pandanus en bêta-test, Batay, Zil Kart et Fournaise Command en prototype jouable.</p></div></div>
+<div id="communaute" class="card" style="padding:30px;display:flex;flex-direction:column;gap:16px"><p class="eb" style="margin:0;color:var(--tl)">Communauté Atari VCS</p><h2 class="d2" style="font-size:36px">AUSTI OS et des outils gratuits pour la VCS.</h2><div style="display:flex;gap:18px;align-items:center;background:rgba(6,18,26,.6);border:1px solid var(--ln);border-radius:16px;padding:18px"><img src="assets/accueil/austi.webp" alt="Logo AUSTI OS" style="width:68px;height:68px;object-fit:contain"><p style="margin:0;color:#c9d6d7;font-size:15.5px">AUSTI OS · Companion · USB Creator · Backup. Préserver, documenter, améliorer, partager.</p></div><p style="margin:0;color:var(--mu)">Un projet communautaire, en français et en anglais, après la fermeture du Store Atari.</p><a href="communaute/" style="color:var(--tl);font-weight:600">Rejoindre la communauté →</a></div>
+</div></section>
+<section id="contact" style="padding:0 0 112px"><div class="wrap">
+<div class="card" style="padding:56px;background:linear-gradient(135deg,rgba(255,138,61,.16),rgba(10,28,36,.9) 55%);border-color:rgba(255,138,61,.35);display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;justify-content:space-between">
+<div style="flex:1 1 520px;min-width:0"><h2 class="d2">Parlons de votre informatique</h2><p class="lead" style="margin-top:16px">Un appel de 30 minutes, sans engagement, pour voir ce qui peut être sécurisé, relié et automatisé chez vous.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="https://calendly.com/21sudstudio/30min" target="_blank" rel="noopener">Réserver un appel <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="ghost" href="mailto:contact@21sudstudio.com">contact@21sudstudio.com</a></div>
+</div></div></section>
 
-    <section id="studio">
-      <div class="wrap">
-        <h2><span lang="en">Welcome to 21° Sud Studio</span><span lang="fr">Bienvenue chez 21° Sud Studio</span></h2>
-        <p class="section-lead">
-          <span lang="en">You've just dropped anchor in an archipelago of inspiration. Our name comes from the latitude that crosses three islands, and they shape the apps and games we build.</span>
-          <span lang="fr">Vous venez de jeter l'ancre dans un archipel d'inspirations. Notre nom vient de la latitude qui traverse trois îles, et elles façonnent les applications et les jeux que nous créons.</span>
-        </p>
-        <div class="island">
-          <span class="deg">21°</span>
-          <h3><img class="flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f7-1f1ea.svg" alt="Réunion flag" width="22" height="22"> <span lang="en">Réunion</span><span lang="fr">La Réunion</span></h3>
-          <p><span lang="en">Volcanic peaks and cloud forests: our raw settings.</span><span lang="fr">Pitons volcaniques et forêts de nuages : nos décors bruts.</span></p>
-        </div>
-        <div class="island">
-          <span class="deg">20°</span>
-          <h3><img class="flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f2-1f1fa.svg" alt="Mauritius flag" width="22" height="22"> <span lang="en">Mauritius</span><span lang="fr">Maurice</span></h3>
-          <p><span lang="en">Lagoons and Creole heritage: our colourful stories.</span><span lang="fr">Lagons et héritage créole : nos histoires hautes en couleur.</span></p>
-        </div>
-        <div class="island">
-          <span class="deg">17°</span>
-          <h3><img class="flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f5-1f1eb.svg" alt="French Polynesia flag" width="22" height="22"> Tahiti</h3>
-          <p><span lang="en">Marae, tiki and myths: the soul of our quests.</span><span lang="fr">Marae, tiki et mythes : l'âme de nos quêtes.</span></p>
-        </div>
-      </div>
-    </section>
+<footer class="ft"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:28px 64px;justify-content:space-between">
+<div style="max-width:360px"><a class="brand" href="./"><img src="assets/accueil/logo.png" alt="">21° Sud Studio</a><p style="margin:16px 0 0">Services informatiques, produits logiciels et studio de jeux. Plus de 20 ans d'expérience, à distance et en horaires décalés.</p></div>
+<div style="display:flex;gap:56px;flex-wrap:wrap">
+<div style="display:flex;flex-direction:column;gap:8px"><span class="mono">Entreprise</span><a href="#services">Services</a><a href="#produits">Produits</a><a href="#apropos">À propos</a></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="mono">Studio</span><a href="#studio">Jeux</a><a href="communaute/">Communauté Atari</a><a href="https://discord.gg/Tw2jDEnrnD" target="_blank" rel="noopener">Discord</a></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="mono">Contact</span><a href="mailto:contact@21sudstudio.com">contact@21sudstudio.com</a><a href="https://www.youtube.com/@21SudStudio" target="_blank" rel="noopener">YouTube</a><a href="https://github.com/21sudstudio" target="_blank" rel="noopener">GitHub</a></div>
+</div>
+<div style="flex-basis:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--ln);padding-top:22px;font-size:14px"><span>© 2027 21° Sud Studio</span><span><a href="confidentialite/">Confidentialité</a></span></div>
+</div></footer>
+</div>
 
-    <section class="vcs" id="atari-vcs">
-      <div class="wrap">
-        <div class="intro">
-          <div>
-            <span class="label"><span lang="en">Atari VCS special</span><span lang="fr">Spécial Atari VCS</span></span>
-            <h2>
-              <span lang="en">Atari VCS Preservation &amp; Community Project</span>
-              <span lang="fr">Projet de préservation et communauté Atari VCS</span>
-            </h2>
-            <p>
-              <span lang="en">As Atari phases out AtariOS support and its Store closes at the end of February 2027, preserving knowledge, tools, system images and community solutions matters more than ever.</span>
-              <span lang="fr">Alors qu'Atari met fin au support d'AtariOS et que son Store ferme fin février 2027, préserver les connaissances, les outils, les images système et les solutions de la communauté compte plus que jamais.</span>
-            </p>
-            <p>
-              <span lang="en">Our Discord server is the hub for VCS owners, developers, modders and fans who want to keep the platform alive.</span>
-              <span lang="fr">Notre serveur Discord est le point de rencontre des propriétaires de VCS, des développeurs, des moddeurs et des fans qui veulent garder la plateforme en vie.</span>
-            </p>
-            <div class="buttons">
-              <a class="btn lava" data-discord href="#"><span lang="en">Join us on Discord</span><span lang="fr">Rejoignez-nous sur Discord</span></a>
-              <a class="btn line" href="austi-os/"><span lang="en">Discover AUSTI OS</span><span lang="fr">Découvrir AUSTI OS</span></a>
-              <a class="btn line" data-youtube href="https://www.youtube.com/@21SudStudio"><span lang="en">Watch on YouTube</span><span lang="fr">Voir sur YouTube</span></a>
-            </div>
-          </div>
-          <div class="art">
-            <img class="logo" src="assets/img/logo-austi-os.webp" alt="AUSTI OS" width="560" height="560">
-            <img class="austi" src="assets/img/austi-gamer.webp" alt="Austi, the AUSTI OS mascot" width="512" height="512">
-          </div>
-        </div>
-        <div class="pillars">
-          <div class="pillar"><span class="icon">📦</span><h3><span lang="en">Preserve</span><span lang="fr">Préserver</span></h3><p><span lang="en">Games, system images and tools, kept safe.</span><span lang="fr">Les jeux, les images système et les outils, mis à l'abri.</span></p></div>
-          <div class="pillar"><span class="icon">📚</span><h3><span lang="en">Document</span><span lang="fr">Documenter</span></h3><p><span lang="en">How the console works, written down for everyone.</span><span lang="fr">Comment fonctionne la console, expliqué pour tous.</span></p></div>
-          <div class="pillar"><span class="icon">🛠️</span><h3><span lang="en">Improve</span><span lang="fr">Améliorer</span></h3><p><span lang="en">AUSTI OS, the controllers, the apps: the VCS goes on.</span><span lang="fr">AUSTI OS, les manettes, les applis : la VCS continue.</span></p></div>
-          <div class="pillar"><span class="icon">🤝</span><h3><span lang="en">Share</span><span lang="fr">Partager</span></h3><p><span lang="en">Free tools and help, with the whole community.</span><span lang="fr">Des outils gratuits et de l'aide, avec toute la communauté.</span></p></div>
-        </div>
-        <h3 class="came-out"><span lang="en">What came out of it</span><span lang="fr">Ce qui en est sorti</span></h3>
-        <div class="projects">
-          <a class="project" href="austi-os/">
-            <img src="assets/img/logo-austi-os.webp" alt="" width="560" height="560">
-            <h3>AUSTI OS</h3>
-            <p><span lang="en">Save Our System: the free community system for the Atari VCS, with new themes, a Store that stays on your console and every controller.</span><span lang="fr">Save Our System : le système communautaire et gratuit de l'Atari VCS, avec de nouveaux thèmes, une Boutique qui reste sur votre console et toutes les manettes.</span></p>
-            <span class="go"><span lang="en">Discover</span><span lang="fr">Découvrir</span> →</span>
-          </a>
-          <a class="project" href="austi-os/#companion">
-            <img src="assets/img/logo-austi-companion.webp" alt="" width="480" height="480">
-            <h3>AUSTI COMPANION</h3>
-            <p><span lang="en">Your phone as the console's remote: touchpad, keyboard and controller. Included in AUSTI OS.</span><span lang="fr">Votre téléphone comme télécommande de la console : pavé tactile, clavier et manette. Inclus dans AUSTI OS.</span></p>
-            <span class="go"><span lang="en">Discover</span><span lang="fr">Découvrir</span> →</span>
-          </a>
-          <a class="project" href="austi-usb-creator/">
-            <img src="assets/img/icon-creator.png" alt="" width="64" height="64">
-            <h3>AUSTI USB CREATOR</h3>
-            <p><span lang="en">Make your installation key or an update key. Windows, Linux, macOS.</span><span lang="fr">Préparez votre clé d'installation ou de mise à jour. Windows, Linux, macOS.</span></p>
-            <span class="go"><span lang="en">Download</span><span lang="fr">Télécharger</span> →</span>
-          </a>
-          <a class="project" href="austi-backup/">
-            <img src="assets/img/icon-backup.png" alt="" width="64" height="64">
-            <h3>AUSTI BACKUP</h3>
-            <p><span lang="en">Back up the Atari VCS Store games you own. Coming soon.</span><span lang="fr">Sauvegardez les jeux du Store Atari VCS que vous possédez. Bientôt.</span></p>
-            <span class="go"><span lang="en">Learn more</span><span lang="fr">En savoir plus</span> →</span>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <span>
-        <span lang="en">21° Sud Studio, Réunion Island. Atari and VCS are trademarks of their owners; AUSTI OS is not made by Atari.</span>
-        <span lang="fr">21° Sud Studio, La Réunion. Atari et VCS sont des marques de leurs propriétaires ; AUSTI OS n'est pas fait par Atari.</span>
-      </span>
-      <nav class="social" aria-label="21° Sud Studio">
-        <a data-discord href="#">Discord</a>
-        <a data-youtube href="https://www.youtube.com/@21SudStudio">YouTube</a>
-        <a href="https://github.com/21sudstudio">GitHub</a>
-        <a href="mailto:contact@21sudstudio.com">Contact</a>
-      </nav>
-      <div class="made-by">
-        <span><b>21° Sud Studio</b></span>
-        <img src="assets/img/logo-21sud-studio.webp" alt="21° Sud Studio" width="360" height="360">
-      </div>
-    </div>
-  </footer>
+<style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hero video.media{background:#070d1f url(assets/accueil/intro-poster.jpg) center/cover}
+.pill{position:fixed}
+@media(max-width:760px){.pill .nav a:not(.btn){display:none}.pill{flex-wrap:nowrap;justify-content:space-between}.pill .nav{flex-wrap:nowrap}.pill .btn{padding:9px 14px;font-size:13px;white-space:nowrap}.pill .brand{white-space:nowrap;font-size:14px}.pill{padding:6px 6px 6px 12px}.pill .brand{font-size:15px}
+.band{margin-top:0;padding-top:28px}.band:before{top:0}}</style>
+<script>{const v=document.querySelector('.hero video');if(v&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}}</script>
+<script src="assets/bulle-assistant.js" data-url="https://21sudstudio.tail7dbb1d.ts.net" defer></script>
 </body>
 </html>
