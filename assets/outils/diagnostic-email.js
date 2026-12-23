@@ -74,7 +74,7 @@
     return n;
   }
 
-  const SELECTEURS = ["google", "selector1", "selector2", "default", "dkim", "mail", "k1", "k2", "s1", "s2", "smtp", "mx", "key1", "sig1", "ovhmo-selector-1", "ovhmo-selector-2", "ovhmo1", "ovhmo2", "ovhex", "fm1", "fm2", "fm3", "hs1", "hs2", "zmail", "resend", "protonmail3", "mailjet", "sendgrid", "mandrill", "zoho", "protonmail", "protonmail2", "everlytickey1", "scph0921"];
+  const SELECTEURS = ["google", "selector1", "selector2", "default", "dkim", "mail", "k1", "k2", "s1", "s2", "smtp", "mx", "key1", "sig1", "brevo1", "brevo2", "ovhmo-selector-1", "ovhmo-selector-2", "ovhmo1", "ovhmo2", "ovhex", "fm1", "fm2", "fm3", "hs1", "hs2", "zmail", "resend", "protonmail3", "mailjet", "sendgrid", "mandrill", "zoho", "protonmail", "protonmail2", "everlytickey1", "scph0921"];
 
   async function analyser(domaine) {
     const res = { domaine, points: [] };
@@ -86,7 +86,11 @@
 
     // MX
     const serveurs = mx.answers.map(a => { const [p, h] = a.split(/\s+/); return { p: +p, h: (h || "").replace(/\.$/, "") }; }).sort((a, b) => a.p - b.p);
-    if (!serveurs.length || (serveurs.length === 1 && serveurs[0].h === "")) {
+    const mxNul = serveurs.length === 1 && serveurs[0].h === "" && serveurs[0].p === 0;
+    res.sansMail = mxNul;
+    if (mxNul) {
+      ajouter("MX", "vert", "Domaine sans messagerie (MX nul)", "Ce domaine déclare volontairement qu'il ne reçoit aucun e-mail (MX « 0 . »). C'est le bon réglage pour un domaine qui ne sert pas à la messagerie, par exemple un domaine réservé, redirigé ou en vente.", "Si vos adresses e-mail utilisent un autre domaine, testez plutôt celui qui figure après le @.");
+    } else if (!serveurs.length || (serveurs.length === 1 && serveurs[0].h === "")) {
       ajouter("MX", "rouge", "Aucun serveur de messagerie déclaré", "Ce domaine ne déclare pas de serveur pour recevoir des e-mails (enregistrement MX) : un e-mail envoyé à une adresse de ce domaine ne peut pas être distribué.", "Vérifiez que vous avez testé le domaine qui figure après le @ de vos adresses e-mail. Si c'est bien lui, il faut ajouter les enregistrements MX de votre fournisseur ou de votre filtre antispam dans la zone DNS.");
     } else {
       const f = [...new Set(serveurs.map(s => (FOURNISSEURS.find(([re]) => re.test(s.h)) || [, null])[1]).filter(Boolean))];
@@ -142,6 +146,7 @@
       } catch (e) { /* sélecteur absent */ }
     }));
     if (trouves.length) ajouter("DKIM", "vert", "Signature DKIM trouvée", "Sélecteur" + (trouves.length > 1 ? "s" : "") + " : " + trouves.sort().join(", ") + ".", "");
+    else if (res.sansMail) ajouter("DKIM", "gris", "Pas de signature DKIM", "Aucune clé DKIM : normal pour un domaine qui n'envoie pas d'e-mails.", "");
     else ajouter("DKIM", "orange", "Signature DKIM non trouvée", "Aucune clé DKIM parmi les noms les plus courants. C'est normal si votre fournisseur utilise un nom spécifique : seul l'en-tête d'un e-mail envoyé permet de le vérifier à coup sûr.", "Vérifiez que la signature DKIM est activée chez votre fournisseur de messagerie et chez vos outils d'envoi (newsletter, facturation…).");
 
     // Bonus
@@ -153,7 +158,7 @@
 
   const ICONES = { vert: "✓", orange: "!", rouge: "✕", gris: "–" };
   const COURT = {
-    "Aucun serveur de messagerie déclaré": "Absent", "Serveurs de messagerie trouvés": "En place",
+    "Aucun serveur de messagerie déclaré": "Absent", "Serveurs de messagerie trouvés": "En place", "Domaine sans messagerie (MX nul)": "Aucun e-mail", "Pas de signature DKIM": "Sans objet",
     "Pas d'enregistrement SPF": "Absent", "Plusieurs enregistrements SPF": "En double", "SPF présent et strict": "Strict",
     "SPF sans règle finale": "Incomplet", "SPF qui autorise tout le monde": "Ouvert à tous", "SPF neutre": "Neutre",
     "SPF présent (mode souple)": "Souple", "SPF trop complexe": "Trop complexe",
@@ -169,7 +174,9 @@
 
   function afficher(r) {
     if (r.inexistant) { zone.innerHTML = `<div class="de-carte de-rouge"><strong>Ce domaine n'existe pas.</strong> Vérifiez l'orthographe de « ${echapper(r.domaine)} ».</div>`; return; }
-    const score = Math.round(r.points.reduce((t, p) => t + (POIDS[p.rubrique] || 0) * (p.niveau === "vert" ? 1 : p.niveau === "orange" ? .5 : 0), 0));
+    // Domaine sans messagerie : DKIM et MTA-STS ne comptent pas
+    const brut = r.points.reduce((t, p) => t + (POIDS[p.rubrique] || 0) * (p.niveau === "vert" ? 1 : p.niveau === "orange" ? .5 : 0), 0);
+    const score = Math.round(brut * 100 / (r.sansMail ? 75 : 100));
     const note = score >= 90 ? "A" : score >= 75 ? "B" : score >= 55 ? "C" : score >= 35 ? "D" : "E";
     const rouges = r.points.filter(p => p.niveau === "rouge").length, oranges = r.points.filter(p => p.niveau === "orange").length;
     const ton = rouges ? "rouge" : oranges ? "orange" : "vert";
