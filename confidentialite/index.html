@@ -63,7 +63,7 @@ footer{border-top:1px solid rgba(214,232,236,.10);padding:28px 0;color:#a3b6b9;f
 
 <h2>Outils en ligne</h2>
 <p>Le diagnostic e-mail de la page Outils fonctionne dans votre navigateur. Il lit les informations publiques du domaine que vous indiquez (enregistrements DNS) auprès des services DNS de Cloudflare, ou de Google en secours, qui reçoivent à cette occasion votre adresse IP et le nom du domaine. Le studio ne reçoit et ne conserve rien. Pour éviter les abus, votre navigateur garde seulement l'heure de vos analyses des 10 dernières minutes, sans la transmettre.</p>
-<p>Le test de mot de passe calcule la robustesse dans votre navigateur. Pour la recherche dans les fuites, seuls les 5 premiers caractères de l'empreinte SHA-1 du mot de passe sont envoyés au service Have I Been Pwned (Troy Hunt), avec votre adresse IP : ni le mot de passe ni son empreinte complète ne quittent votre appareil, et rien n'est conservé.</p>
+<p>Le test de mot de passe calcule la robustesse dans votre navigateur. Pour la recherche dans les fuites, il consulte trois services : Have I Been Pwned (Troy Hunt) et GWDG Password Check (Göttingen) reçoivent les 5 premiers caractères de l'empreinte SHA-1 du mot de passe ; XposedOrNot reçoit les 10 premiers caractères de son empreinte Keccak-512. Chacun reçoit aussi votre adresse IP. Ni le mot de passe ni son empreinte complète ne quittent votre appareil, et rien n'est conservé par le studio.</p>
 <p>Le test de certificats interroge les journaux publics de certificats via le service Cert Spotter (SSLMate), qui reçoit le nom de domaine indiqué et votre adresse IP.</p>
 
 <h2>E-mails et rendez-vous</h2>

@@ -34,18 +34,32 @@
 <form class="de-form" id="mdp-form" autocomplete="off" novalidate><label class="sr-only" for="mdp-champ">Mot de passe à tester</label>
 <div class="mdp-saisie"><input id="mdp-champ" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Votre mot de passe"><button class="mdp-voir" id="mdp-voir" type="button" aria-pressed="false">Afficher</button></div>
 <button class="btn" type="submit">Vérifier les fuites</button></form>
-<p class="de-aide">Votre mot de passe ne quitte jamais votre navigateur et n'est conservé nulle part. Pour les fuites, seuls les 5 premiers caractères de son empreinte chiffrée sont envoyés au service Have I Been Pwned, qui renvoie des centaines de résultats possibles : il ne peut pas savoir lequel est le vôtre.</p>
+<p class="de-aide">Votre mot de passe ne quitte jamais votre navigateur et n'est conservé nulle part. Pour les fuites, trois bases indépendantes sont consultées (Have I Been Pwned, GWDG Password Check, XposedOrNot) : chacune ne reçoit qu'un début d'empreinte chiffrée du mot de passe, jamais le mot de passe lui-même.</p>
 </div></section>
 <div class="plaque clair"><section class="sec"><div class="wrap">
 <div id="mdp-res" aria-live="polite"></div>
 <div style="margin-top:8px"><p class="eb">Les bons réflexes</p><h2 class="d2" style="margin-bottom:36px">Quatre règles qui valent mieux que tous les symboles.</h2>
 <div class="etapes">
-<div><span class="mono">Longueur</span><h3 class="d3" style="margin:10px 0 8px">14 caractères et plus</h3><p style="margin:0;color:var(--mu)">Chaque caractère en plus multiplie le travail de l'attaquant. Une phrase de passe d'au moins cinq mots sans lien entre eux est longue et facile à retenir.</p></div>
+<div><span class="mono">Longueur</span><h3 class="d3" style="margin:10px 0 8px">16 caractères minimum</h3><p style="margin:0;color:var(--mu)">Chaque caractère en plus multiplie le travail de l'attaquant. Une phrase de passe d'au moins cinq mots sans lien entre eux est longue et facile à retenir.</p></div>
 <div><span class="mono">Unicité</span><h3 class="d3" style="margin:10px 0 8px">Un mot de passe par compte</h3><p style="margin:0;color:var(--mu)">Quand un site se fait voler sa base, les pirates essaient le même mot de passe partout ailleurs.</p></div>
 <div><span class="mono">Gestionnaire</span><h3 class="d3" style="margin:10px 0 8px">Ne plus rien retenir</h3><p style="margin:0;color:var(--mu)">Un gestionnaire de mots de passe crée et retient pour vous des mots de passe longs et uniques.</p></div>
 <div><span class="mono">2FA</span><h3 class="d3" style="margin:10px 0 8px">La double authentification</h3><p style="margin:0;color:var(--mu)">Un code sur votre téléphone en plus du mot de passe : même volé, il ne suffit plus.</p></div>
 </div></div>
 </div></section></div>
+<section class="sec" id="coffre" style="border-top:0;scroll-margin-top:90px"><div class="wrap"><div class="coffre">
+<div class="coffre-txt"><p class="eb">La vraie solution</p><h2 class="d2">Un seul mot de passe à retenir. Tous les autres en sécurité.</h2>
+<p class="lead" style="margin-top:16px">Personne ne peut retenir un mot de passe de 16 caractères différent pour chaque compte. Un gestionnaire de mots de passe le fait pour vous : vous ne retenez qu'une seule phrase de passe, il s'occupe du reste.</p>
+<ol class="coffre-etapes">
+<li><b>Une phrase de passe maîtresse</b><span>Longue (16 caractères et plus), facile à retenir pour vous seul, protégée par la double authentification.</span></li>
+<li><b>Un coffre chiffré</b><span>Tous vos identifiants y sont chiffrés sur votre appareil : même l'éditeur du coffre ne peut pas les lire.</span></li>
+<li><b>Un mot de passe unique par compte</b><span>Le gestionnaire en génère de 20 caractères ou plus et les remplit à votre place, sur ordinateur comme sur téléphone.</span></li>
+<li><b>Des alertes</b><span>Il signale les mots de passe réutilisés, faibles ou apparus dans une fuite.</span></li>
+</ol>
+<p style="margin:20px 0 0;color:var(--mu)">Il existe des solutions libres à installer chez vous, et des services en ligne avec coffres partagés pour une équipe. Nicolas vous aide à choisir celle qui convient, à la déployer et à former vos collaborateurs, à distance.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn" href="https://calendly.com/21sudstudio/30min" target="_blank" rel="noopener">Équiper mon équipe <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+<div class="coffre-vis" aria-hidden="true"><div class="coffre-cle"><span class="mono">Mot de passe maître</span><b>••••••••••••••••••</b><i>1 seul à retenir</i></div><div class="coffre-fleche"></div>
+<ul><li><span>Messagerie</span><code>k7#Qv!2pR9z&Lm4xT8wB</code></li><li><span>Banque</span><code>Zr3$Hn8@cW1qY6!uE5jD</code></li><li><span>Comptabilité</span><code>p9&Xb2!Tf7#Kw4sN1mGv</code></li><li><span>Site web</span><code>Uq6@Lr3$Ze8!Ha5#Jy2C</code></li><li><span>Wi-Fi bureau</span><code>d4!Vn9&Mx2$Pk7#Sb1Qe</code></li></ul></div>
+</div></div></section>
 <section class="sec" style="border-top:0"><div class="wrap"><p class="eb">Les autres outils</p><h2 class="d2" style="margin-bottom:36px">Gratuits, sans inscription</h2>
 <div class="grille"><a class="card prest" href="../"><span class="mono">Outil gratuit</span><h3 class="d3">Diagnostic e-mail</h3><p>Vérifiez les réglages qui évitent le spam et l'usurpation de votre domaine : MX, SPF, DKIM, DMARC.</p><span class="ghost" style="margin-top:auto">Ouvrir <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="card prest" href="../certificat/"><span class="mono">Outil gratuit</span><h3 class="d3">Certificats HTTPS</h3><p>L'échéance des certificats de votre site et les sous-domaines visibles publiquement.</p><span class="ghost" style="margin-top:auto">Ouvrir <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></div></section>
 <section id="contact" style="padding:72px 0 112px"><div class="wrap">

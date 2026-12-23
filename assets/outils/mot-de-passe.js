@@ -1,7 +1,7 @@
 /* 21° Sud Studio — test de mot de passe.
-   La robustesse est calculée dans le navigateur. La recherche dans les fuites utilise la méthode
-   « k-anonymity » de Have I Been Pwned : seuls les 5 premiers caractères de l'empreinte SHA-1
-   quittent le navigateur, jamais le mot de passe ni son empreinte complète. Rien n'est conservé. */
+   La robustesse est calculée dans le navigateur. La recherche dans les fuites interroge trois bases
+   (Have I Been Pwned, GWDG Password Check, XposedOrNot) par préfixe d'empreinte (k-anonymity) :
+   jamais le mot de passe ni son empreinte complète. Rien n'est conservé. */
 (function () {
   const form = document.getElementById("mdp-form"), champ = document.getElementById("mdp-champ"),
     voir = document.getElementById("mdp-voir"), zone = document.getElementById("mdp-res"), bouton = form && form.querySelector("button[type=submit]");
@@ -75,27 +75,38 @@
 
   const NIVEAUX = [[28, "rouge", "Très faible", 1], [36, "rouge", "Faible", 2], [60, "orange", "Correct", 3], [80, "vert", "Solide", 4], [Infinity, "vert", "Excellent", 5]];
   const echapper = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  let fuite = null; // null = non vérifié, nombre sinon
+  // Résultats par source : undefined = non vérifié, null = pas de réponse, 0 = absent, >0 = trouvé
+  const SOURCES = [
+    ["hibp", "Have I Been Pwned", "la base de référence"],
+    ["gwdg", "GWDG Password Check", "plus de 10 milliards de mots de passe"],
+    ["xon", "XposedOrNot", "base indépendante"]
+  ];
+  let res = {};
+  const verifie = () => SOURCES.some(([k]) => res[k] !== undefined);
+  const trouve = () => SOURCES.some(([k]) => res[k] > 0);
 
   function afficher() {
     const mdp = champ.value;
     if (!mdp) { zone.innerHTML = ""; return; }
     const a = analyser(mdp);
     let [, ton, nom, seg] = NIVEAUX.find(([m]) => a.bits < m);
-    if (fuite > 0) { ton = "rouge"; nom = "Compromis"; seg = 1; }
+    if (a.n < 16 && seg > 3) { ton = "orange"; nom = "Trop court"; seg = 3; }
+    if (trouve()) { ton = "rouge"; nom = "Compromis"; seg = 1; }
     const c = a.classes, conseils = [];
-    if (fuite > 0) conseils.push(`Ce mot de passe apparaît <strong>${fuite.toLocaleString("fr-FR")} fois</strong> dans des fuites de données connues. Les pirates l'essaient en premier : ne l'utilisez plus nulle part, et changez-le partout où il sert.`);
-    if (a.n < 12) conseils.push("Allongez-le : visez 14 caractères ou plus. La longueur compte plus que les symboles.");
+    if (trouve()) conseils.push(`Ce mot de passe apparaît dans <strong>${SOURCES.filter(([k]) => res[k] > 0).length} base${SOURCES.filter(([k]) => res[k] > 0).length > 1 ? "s" : ""} de fuites sur 3</strong>. Les pirates l'essaient en premier : ne l'utilisez plus nulle part, et changez-le partout où il sert.`);
+    if (a.n < 16) conseils.push(`Allongez-le : <strong>16 caractères minimum</strong> (il en a ${a.n}). La longueur compte plus que les symboles.`);
     if (a.motifs.length) conseils.push("Il contient " + a.motifs.map(echapper).join(", ") + " : ces motifs sont testés très tôt.");
-    if ([c.min, c.maj, c.chi, c.sym].filter(Boolean).length < 3 && a.n < 16) conseils.push("Mélangez au moins trois types de caractères, ou utilisez une phrase de passe d'au moins 5 mots sans lien entre eux.");
-    if (!conseils.length) conseils.push("Bon mot de passe. Gardez-le unique à ce compte, rangez-le dans un gestionnaire de mots de passe et activez la double authentification quand c'est possible.");
+    if ([c.min, c.maj, c.chi, c.sym].filter(Boolean).length < 3 && a.n < 20) conseils.push("Mélangez au moins trois types de caractères, ou utilisez une phrase de passe d'au moins 5 mots sans lien entre eux.");
+    if (!conseils.length) conseils.push("Bon mot de passe. Gardez-le unique à ce compte et activez la double authentification quand c'est possible.");
     const puce = (ok, t) => `<span class="mdp-puce${ok ? " ok" : ""}">${ok ? "✓" : "–"} ${t}</span>`;
     zone.innerHTML =
-      `<div class="mdp-bilan de-${ton}"><div class="mdp-tete"><strong class="mdp-niveau">${nom}</strong><span>Temps pour le casser : <b>${fuite > 0 ? "instantanément (déjà connu)" : duree(a.bits)}</b></span></div>` +
+      `<div class="mdp-bilan de-${ton}"><div class="mdp-tete"><strong class="mdp-niveau">${nom}</strong><span>Temps pour le casser : <b>${trouve() ? "instantanément (déjà connu)" : duree(a.bits)}</b></span></div>` +
       `<div class="mdp-barre" aria-hidden="true">${[1, 2, 3, 4, 5].map(i => `<i${i <= seg ? ' class="on"' : ""}></i>`).join("")}</div>` +
-      `<div class="mdp-puces">${puce(a.n >= 12, a.n + " caractère" + (a.n > 1 ? "s" : ""))}${puce(c.min, "minuscules")}${puce(c.maj, "majuscules")}${puce(c.chi, "chiffres")}${puce(c.sym, "symboles ou espaces")}</div>` +
-      `<p class="mdp-fuite ${fuite === null ? "" : fuite > 0 ? "de-rouge" : "de-vert"}">${fuite === null ? "Fuites connues : pas encore vérifié. Cliquez sur « Vérifier les fuites »." : fuite > 0 ? `<b>Trouvé dans des fuites</b> : ${fuite.toLocaleString("fr-FR")} fois.` : "<b>Absent des fuites connues</b> (plus de 900 millions de mots de passe vérifiés)."}</p></div>` +
-      `<ul class="mdp-conseils">${conseils.map(x => `<li>${x}</li>`).join("")}</ul>`;
+      `<div class="mdp-puces">${puce(a.n >= 16, a.n + " caractère" + (a.n > 1 ? "s" : ""))}${puce(c.min, "minuscules")}${puce(c.maj, "majuscules")}${puce(c.chi, "chiffres")}${puce(c.sym, "symboles ou espaces")}</div>` +
+      (verifie() ? `<ul class="mdp-sources">${SOURCES.map(([k, nom, taille]) => `<li class="${res[k] > 0 ? "de-rouge" : res[k] === 0 ? "de-vert" : "de-gris"}"><b>${res[k] > 0 ? "✕ Trouvé" : res[k] === 0 ? "✓ Absent" : "– Indisponible"}</b> ${nom}<span>${k === "hibp" && res[k] > 0 ? res[k].toLocaleString("fr-FR") + " fois" : taille}</span></li>`).join("")}</ul>`
+        : `<p class="mdp-fuite">Fuites connues : pas encore vérifié. Cliquez sur « Vérifier les fuites » : trois bases indépendantes sont consultées.</p>`) + `</div>` +
+      `<ul class="mdp-conseils">${conseils.map(x => `<li>${x}</li>`).join("")}</ul>` +
+      `<a class="mdp-astuce" href="#coffre"><b>Un seul mot de passe à retenir.</b> Un gestionnaire de mots de passe crée et garde pour vous un mot de passe long et différent pour chaque compte. Voir comment ça marche <span aria-hidden="true">↓</span></a>`;
   }
 
   async function sha1(t) {
@@ -103,28 +114,49 @@
     return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("").toUpperCase();
   }
 
-  champ.addEventListener("input", () => { fuite = null; afficher(); });
+  champ.addEventListener("input", () => { res = {}; afficher(); });
   voir && voir.addEventListener("click", () => {
     const v = champ.type === "password"; champ.type = v ? "text" : "password";
     voir.textContent = v ? "Masquer" : "Afficher"; voir.setAttribute("aria-pressed", v);
   });
+  const dossier = (document.currentScript && document.currentScript.src || "").replace(/[^/]*$/, "");
+  let sha3 = null;
+  const chargerSha3 = () => sha3 || (sha3 = new Promise((ok, ko) => {
+    if (window.keccak512) return ok();
+    const t = document.createElement("script"); t.src = dossier + "vendor/sha3-0.9.3.min.js"; t.onload = ok; t.onerror = ko; document.head.appendChild(t);
+  }));
+  const attendre = (p, ms) => Promise.race([p, new Promise((_, ko) => setTimeout(() => ko(new Error("délai")), ms))]);
+  async function plage(url, suffixe) {
+    const r = await fetch(url, { headers: url.includes("pwnedpasswords") ? { "Add-Padding": "true" } : {} });
+    if (!r.ok) throw new Error(r.status);
+    const l = (await r.text()).split(/\r?\n/).find(x => x.toUpperCase().startsWith(suffixe + ":"));
+    return l ? Math.max(1, parseInt(l.split(":")[1], 10) || 1) : 0;
+  }
+  async function xon(mdp) {
+    await chargerSha3();
+    const pre = window.keccak512(mdp).slice(0, 10);
+    const r = await fetch("https://passwords.xposedornot.com/api/v1/pass/anon/" + pre);
+    if (r.status === 404) return 0;
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json();
+    return parseInt(j && j.SearchPassAnon && j.SearchPassAnon.count, 10) > 0 ? 1 : 0;
+  }
   form.addEventListener("submit", async e => {
     e.preventDefault();
     if (!champ.value) { champ.focus(); return; }
+    const mdp = champ.value;
     bouton.disabled = true; bouton.textContent = "Vérification…";
-    try {
-      const h = await sha1(champ.value), pre = h.slice(0, 5), suf = h.slice(5);
-      const r = await fetch("https://api.pwnedpasswords.com/range/" + pre, { headers: { "Add-Padding": "true" } });
-      if (!r.ok) throw new Error(r.status);
-      const ligne = (await r.text()).split(/\r?\n/).find(l => l.startsWith(suf + ":"));
-      fuite = ligne ? parseInt(ligne.split(":")[1], 10) || 0 : 0;
-    } catch (err) {
-      fuite = null;
-      zone.insertAdjacentHTML("afterbegin", '<div class="de-carte de-orange" style="margin-bottom:12px">Le service de vérification des fuites n\'a pas répondu. Réessayez dans un instant.</div>');
-      bouton.disabled = false; bouton.textContent = "Vérifier les fuites"; return;
-    }
+    const h = await sha1(mdp), pre = h.slice(0, 5), suf = h.slice(5);
+    const essais = {
+      hibp: plage("https://api.pwnedpasswords.com/range/" + pre, suf),
+      gwdg: plage("https://pwcheck.gwdg.de/range/" + pre, suf),
+      xon: xon(mdp)
+    };
+    const r = {};
+    await Promise.all(Object.entries(essais).map(async ([k, p]) => { try { r[k] = await attendre(p, 12000); } catch (err) { r[k] = null; } }));
+    if (champ.value === mdp) { res = r; afficher(); }
+    if (Object.values(r).every(v => v === null)) zone.insertAdjacentHTML("afterbegin", '<div class="de-carte de-orange" style="margin-bottom:12px">Aucun service de vérification des fuites n\'a répondu. Réessayez dans un instant.</div>');
     bouton.disabled = false; bouton.textContent = "Vérifier les fuites";
-    afficher();
   });
   // Ne rien laisser traîner : le champ est vidé quand on quitte la page
   addEventListener("pagehide", () => { champ.value = ""; });
