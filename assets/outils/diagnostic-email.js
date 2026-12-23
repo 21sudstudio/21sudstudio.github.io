@@ -70,7 +70,7 @@
     return n;
   }
 
-  const SELECTEURS = ["google", "selector1", "selector2", "default", "dkim", "mail", "k1", "k2", "s1", "s2", "smtp", "mx", "key1", "sig1", "ovhmo1", "ovhmo2", "ovhex", "mailjet", "sendgrid", "mandrill", "zoho", "protonmail", "protonmail2", "everlytickey1", "scph0921"];
+  const SELECTEURS = ["google", "selector1", "selector2", "default", "dkim", "mail", "k1", "k2", "s1", "s2", "smtp", "mx", "key1", "sig1", "ovhmo-selector-1", "ovhmo-selector-2", "ovhmo1", "ovhmo2", "ovhex", "fm1", "fm2", "fm3", "hs1", "hs2", "zmail", "resend", "protonmail3", "mailjet", "sendgrid", "mandrill", "zoho", "protonmail", "protonmail2", "everlytickey1", "scph0921"];
 
   async function analyser(domaine) {
     const res = { domaine, points: [] };
