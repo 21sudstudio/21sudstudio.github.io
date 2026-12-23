@@ -1,0 +1,175 @@
+/* Diagnostic e-mail d'un domaine — 21° Sud Studio
+   Tout se passe dans le navigateur du visiteur : on lit les enregistrements DNS publics
+   (MX, SPF, DMARC, DKIM, MTA-STS, TLS-RPT) via le DNS sur HTTPS de Cloudflare, ou de Google en secours.
+   Rien n'est envoyé au studio, aucun e-mail n'est envoyé, aucun serveur n'est sondé. */
+(() => {
+  const form = document.getElementById("de-form");
+  if (!form) return;
+  const champ = document.getElementById("de-domaine");
+  const zone = document.getElementById("de-resultats");
+  const bouton = form.querySelector("button");
+  const RESOLVEURS = [
+    (n, t) => `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(n)}&type=${t}`,
+    (n, t) => `https://dns.google/resolve?name=${encodeURIComponent(n)}&type=${t}`,
+  ];
+  const TYPES = { A: 1, CNAME: 5, MX: 15, TXT: 16 };
+  const cache = new Map();
+
+  async function dns(nom, type) {
+    const cle = nom + "|" + type;
+    if (cache.has(cle)) return cache.get(cle);
+    let derniere;
+    for (const url of RESOLVEURS) {
+      try {
+        const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 8000);
+        const r = await fetch(url(nom, type), { headers: { accept: "application/dns-json" }, signal: ctrl.signal });
+        clearTimeout(t);
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const j = await r.json();
+        const res = { status: j.Status, answers: (j.Answer || []).filter(a => a.type === TYPES[type]).map(a => a.data) };
+        cache.set(cle, res); return res;
+      } catch (e) { derniere = e; }
+    }
+    throw derniere || new Error("DNS injoignable");
+  }
+  const txt = d => d.replace(/^"|"$/g, "").replace(/"\s*"/g, "");
+  const echapper = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function nettoyerDomaine(v) {
+    v = v.trim().toLowerCase();
+    if (v.includes("@")) v = v.split("@").pop();
+    v = v.replace(/^[a-z]+:\/\//, "").split(/[\/?#:]/)[0].replace(/^www\./, "").replace(/\.$/, "");
+    try { v = new URL("http://" + v).hostname; } catch (e) { return null; }
+    return /^(?=.{3,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9-]{2,63}$/.test(v) ? v : null;
+  }
+
+  // --- fournisseurs reconnus d'après les serveurs MX
+  const FOURNISSEURS = [
+    [/google\.com\.?$|googlemail\.com\.?$/, "Google Workspace"],
+    [/protection\.outlook\.com\.?$|outlook\.com\.?$/, "Microsoft 365"],
+    [/ovh\.net\.?$|ovh\.com\.?$/, "OVHcloud"],
+    [/gandi\.net\.?$/, "Gandi"], [/ionos\.|1and1\./, "IONOS"], [/zoho\./, "Zoho Mail"],
+    [/protonmail\.ch\.?$/, "Proton Mail"], [/mimecast\./, "Mimecast"], [/pphosted\.com\.?$/, "Proofpoint"],
+    [/o365\.|office365/, "Microsoft 365"], [/infomaniak\./, "Infomaniak"], [/orange\.fr\.?$|wanadoo/, "Orange"],
+  ];
+
+  // --- SPF : compte des recherches DNS (limite de 10)
+  async function compterSPF(domaine, profondeur = 0, vus = new Set()) {
+    if (profondeur > 6 || vus.has(domaine)) return 0;
+    vus.add(domaine);
+    let enr;
+    try { enr = (await dns(domaine, "TXT")).answers.map(txt).find(t => /^v=spf1\b/i.test(t)); } catch (e) { return 0; }
+    if (!enr) return 0;
+    let n = 0;
+    for (const m of enr.split(/\s+/)) {
+      const t = m.replace(/^[+~?-]/, "").toLowerCase();
+      if (t.startsWith("include:")) { n += 1 + await compterSPF(t.slice(8), profondeur + 1, vus); }
+      else if (t.startsWith("redirect=")) { n += 1 + await compterSPF(t.slice(9), profondeur + 1, vus); }
+      else if (/^(a|mx|ptr|exists)(:|\/|$)/.test(t)) n += 1;
+    }
+    return n;
+  }
+
+  const SELECTEURS = ["google", "selector1", "selector2", "default", "dkim", "mail", "k1", "k2", "s1", "s2", "smtp", "mx", "key1", "sig1", "ovhmo1", "ovhmo2", "ovhex", "mailjet", "sendgrid", "mandrill", "zoho", "protonmail", "protonmail2", "everlytickey1", "scph0921"];
+
+  async function analyser(domaine) {
+    const res = { domaine, points: [] };
+    const ajouter = (rubrique, niveau, titre, detail, conseil) => res.points.push({ rubrique, niveau, titre, detail, conseil });
+
+    // Existence du domaine
+    const mx = await dns(domaine, "MX");
+    if (mx.status === 3) { res.inexistant = true; return res; }
+
+    // MX
+    const serveurs = mx.answers.map(a => { const [p, h] = a.split(/\s+/); return { p: +p, h: (h || "").replace(/\.$/, "") }; }).sort((a, b) => a.p - b.p);
+    if (!serveurs.length || (serveurs.length === 1 && serveurs[0].h === "")) {
+      ajouter("MX", "rouge", "Aucun serveur de messagerie déclaré", "Ce domaine ne déclare pas de serveur pour recevoir des e-mails (enregistrement MX).", "Si vous recevez des e-mails sur ce domaine, il faut ajouter les enregistrements MX de votre fournisseur.");
+    } else {
+      const f = [...new Set(serveurs.map(s => (FOURNISSEURS.find(([re]) => re.test(s.h)) || [, null])[1]).filter(Boolean))];
+      ajouter("MX", "vert", "Serveurs de messagerie trouvés", serveurs.map(s => `${s.h} (priorité ${s.p})`).join(", ") + (f.length ? `. Fournisseur reconnu : ${f.join(", ")}.` : "."), "");
+    }
+
+    // SPF
+    const txts = (await dns(domaine, "TXT")).answers.map(txt);
+    const spfs = txts.filter(t => /^v=spf1\b/i.test(t));
+    if (!spfs.length) {
+      ajouter("SPF", "rouge", "Pas d'enregistrement SPF", "Rien n'indique quels serveurs ont le droit d'envoyer des e-mails au nom de ce domaine.", "N'importe qui peut plus facilement se faire passer pour vous, et vos e-mails risquent de finir en spam. Ajoutez un enregistrement SPF qui liste vos serveurs d'envoi.");
+    } else if (spfs.length > 1) {
+      ajouter("SPF", "rouge", "Plusieurs enregistrements SPF", "Le domaine publie " + spfs.length + " enregistrements SPF : la norme n'en autorise qu'un seul, et les serveurs destinataires considèrent alors le SPF comme invalide.", "Fusionnez-les en un seul enregistrement.");
+    } else {
+      const s = spfs[0], fin = (s.match(/\s([+~?-]?)all\b/i) || [])[1];
+      const n = await compterSPF(domaine);
+      let niveau = "vert", titre = "SPF présent et strict", conseil = "";
+      if (fin === undefined && !/redirect=/i.test(s)) { niveau = "orange"; titre = "SPF sans règle finale"; conseil = "Terminez l'enregistrement par « -all » (ou « ~all » le temps de vérifier) pour indiquer quoi faire des autres serveurs."; }
+      else if (fin === "+" || fin === "") { niveau = "rouge"; titre = "SPF qui autorise tout le monde"; conseil = "« +all » autorise n'importe quel serveur à envoyer en votre nom : remplacez-le par « -all » ou « ~all »."; }
+      else if (fin === "?") { niveau = "orange"; titre = "SPF neutre"; conseil = "« ?all » ne protège pas vraiment : préférez « ~all », puis « -all »."; }
+      else if (fin === "~") { niveau = "vert"; titre = "SPF présent (mode souple)"; conseil = "« ~all » est correct. Une fois vos envois vérifiés, « -all » est plus strict."; }
+      if (n > 10) { niveau = "rouge"; titre = "SPF trop complexe"; conseil = `L'enregistrement demande ${n} recherches DNS alors que la limite est de 10 : il est alors considéré comme invalide. Il faut le simplifier.`; }
+      else if (n >= 8 && niveau === "vert") { niveau = "orange"; conseil = (conseil ? conseil + " " : "") + `Attention : ${n} recherches DNS sur 10 autorisées, vous approchez de la limite.`; }
+      ajouter("SPF", niveau, titre, s + ` (${n} recherche${n > 1 ? "s" : ""} DNS sur 10 autorisées)`, conseil);
+    }
+
+    // DMARC
+    const dm = (await dns("_dmarc." + domaine, "TXT")).answers.map(txt).filter(t => /^v=DMARC1\b/i.test(t));
+    if (!dm.length) {
+      ajouter("DMARC", "rouge", "Pas de politique DMARC", "Le domaine ne dit pas aux destinataires quoi faire d'un e-mail qui usurpe son nom, et vous ne recevez aucun rapport.", "Commencez par une politique DMARC « p=none » avec une adresse de rapports (rua), observez quelques semaines, puis passez à « quarantine » puis « reject ».");
+    } else {
+      const d = dm[0], tag = k => ((d.match(new RegExp("(?:^|;)\\s*" + k + "\\s*=\\s*([^;]+)", "i")) || [])[1] || "").trim().toLowerCase();
+      const p = tag("p"), pct = tag("pct"), rua = tag("rua");
+      let niveau = "vert", titre = "DMARC en protection maximale", conseil = "";
+      if (p === "none") { niveau = "orange"; titre = "DMARC en observation seulement"; conseil = "« p=none » ne bloque rien : les e-mails usurpés passent. Analysez les rapports, puis passez à « quarantine » puis « reject »."; }
+      else if (p === "quarantine") { niveau = "vert"; titre = "DMARC actif (quarantaine)"; conseil = "Les e-mails usurpés partent en spam. L'étape suivante est « p=reject »."; }
+      else if (p !== "reject") { niveau = "rouge"; titre = "DMARC mal formé"; conseil = "La politique (p=) est absente ou inconnue : l'enregistrement risque d'être ignoré."; }
+      if (pct && pct !== "100" && niveau === "vert") { niveau = "orange"; conseil = (conseil ? conseil + " " : "") + `La politique ne s'applique qu'à ${pct} % des e-mails.`; }
+      if (!rua) conseil = (conseil ? conseil + " " : "") + "Aucune adresse de rapports (rua) : vous ne savez pas qui envoie en votre nom.";
+      if (dm.length > 1) { niveau = "rouge"; titre = "Plusieurs enregistrements DMARC"; conseil = "Un seul enregistrement DMARC est autorisé : les autres rendent la politique invalide."; }
+      ajouter("DMARC", niveau, titre, d, conseil);
+    }
+
+    // DKIM (sélecteurs courants)
+    const trouves = [];
+    await Promise.all(SELECTEURS.map(async sel => {
+      try {
+        const n = `${sel}._domainkey.${domaine}`;
+        const t = (await dns(n, "TXT")).answers.map(txt);
+        if (t.some(x => /v=DKIM1|k=rsa|k=ed25519|p=/i.test(x))) { trouves.push(sel); return; }
+        const c = (await dns(n, "CNAME")).answers;
+        if (c.length) trouves.push(sel);
+      } catch (e) { /* sélecteur absent */ }
+    }));
+    if (trouves.length) ajouter("DKIM", "vert", "Signature DKIM trouvée", "Sélecteur" + (trouves.length > 1 ? "s" : "") + " : " + trouves.sort().join(", ") + ".", "");
+    else ajouter("DKIM", "orange", "Signature DKIM non trouvée", "Aucune clé DKIM parmi les noms les plus courants. C'est normal si votre fournisseur utilise un nom spécifique : seul l'en-tête d'un e-mail envoyé permet de le vérifier à coup sûr.", "Vérifiez que la signature DKIM est activée chez votre fournisseur de messagerie et chez vos outils d'envoi (newsletter, facturation…).");
+
+    // Bonus
+    const sts = (await dns("_mta-sts." + domaine, "TXT")).answers.map(txt).some(t => /^v=STSv1/i.test(t));
+    const tlsrpt = (await dns("_smtp._tls." + domaine, "TXT")).answers.map(txt).some(t => /^v=TLSRPTv1/i.test(t));
+    ajouter("Chiffrement", sts ? "vert" : "gris", sts ? "MTA-STS activé" : "MTA-STS non activé", sts ? "Les serveurs qui vous écrivent doivent utiliser une connexion chiffrée." : "Option avancée : elle impose le chiffrement des e-mails qui vous sont envoyés.", tlsrpt ? "Rapports TLS (TLS-RPT) activés." : "");
+    return res;
+  }
+
+  const ICONES = { vert: "✓", orange: "!", rouge: "✕", gris: "–" };
+  function afficher(r) {
+    if (r.inexistant) { zone.innerHTML = `<div class="de-carte de-rouge"><strong>Ce domaine n'existe pas.</strong> Vérifiez l'orthographe de « ${echapper(r.domaine)} ».</div>`; return; }
+    const rouges = r.points.filter(p => p.niveau === "rouge").length, oranges = r.points.filter(p => p.niveau === "orange").length;
+    const bilan = rouges ? ["rouge", `${rouges} point${rouges > 1 ? "s" : ""} à corriger en priorité`, "Vos e-mails risquent de finir en spam et votre domaine peut plus facilement être usurpé."]
+      : oranges ? ["orange", "Une bonne base, à renforcer", "La configuration fonctionne, mais quelques réglages amélioreraient la protection de votre domaine."]
+      : ["vert", "Configuration solide", "Les protections essentielles sont en place. Pensez à suivre les rapports DMARC dans la durée."];
+    zone.innerHTML = `<div class="de-bilan de-${bilan[0]}"><span class="mono">Résultat pour ${echapper(r.domaine)}</span><h3 class="d3">${bilan[1]}</h3><p>${bilan[2]}</p></div>` +
+      r.points.map(p => `<div class="de-carte de-${p.niveau}"><div class="de-tete"><span class="de-icone" aria-hidden="true">${ICONES[p.niveau]}</span><span class="mono">${p.rubrique}</span><strong>${echapper(p.titre)}</strong></div>` +
+        `<p class="de-detail">${echapper(p.detail)}</p>${p.conseil ? `<p class="de-conseil">${echapper(p.conseil)}</p>` : ""}</div>`).join("") +
+      `<div class="de-suite"><p><strong>Ce test ne voit que la surface.</strong> Il lit les informations publiques de votre domaine. Pour vérifier vos envois réels, vos outils et votre messagerie, réservez un diagnostic avec Nicolas.</p><a class="btn" href="https://calendly.com/21sudstudio/30min" target="_blank" rel="noopener">Réserver un diagnostic</a></div>`;
+  }
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const d = nettoyerDomaine(champ.value);
+    if (!d) { zone.innerHTML = '<div class="de-carte de-orange">Indiquez un nom de domaine valide, par exemple <strong>votre-entreprise.fr</strong>, ou une adresse e-mail.</div>'; champ.focus(); return; }
+    champ.value = d; bouton.disabled = true; bouton.textContent = "Analyse…";
+    zone.innerHTML = '<div class="de-carte de-gris">Lecture des enregistrements publics de ' + echapper(d) + '…</div>';
+    cache.clear();
+    try { afficher(await analyser(d)); }
+    catch (err) { zone.innerHTML = '<div class="de-carte de-orange">Les serveurs DNS publics n\'ont pas répondu. Vérifiez votre connexion, puis réessayez.</div>'; }
+    bouton.disabled = false; bouton.textContent = "Analyser";
+    zone.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  });
+})();
