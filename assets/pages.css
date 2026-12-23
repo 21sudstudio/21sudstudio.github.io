@@ -1,0 +1,26 @@
+
+.pill{background:rgba(8,22,30,.9)}
+.entete{position:relative;padding:150px 0 84px;background:radial-gradient(1200px 500px at 80% -10%,rgba(79,209,197,.14),transparent 60%),radial-gradient(900px 420px at 0% 0%,rgba(255,138,61,.10),transparent 60%)}
+.fil{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--mu);margin:0 0 22px}.fil a{color:var(--mu);text-decoration:none}.fil a:hover{color:var(--tx)}
+.entete .d1{font-size:clamp(40px,5.4vw,76px)}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
+.grille.g2{grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr))}
+.prest .n{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--or)}
+.prest p{margin:0;color:var(--mu)}
+.prest .fmt{margin-top:auto;align-self:flex-start}
+.clair .prest p{color:#3a4e54}
+.pourqui{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pourqui li{display:flex;gap:12px;align-items:flex-start}.pourqui li:before{content:'';flex:none;width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--tl);box-shadow:0 0 0 4px rgba(79,209,197,.15)}
+.expert{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between;border:1px solid var(--ln2);border-radius:22px;padding:26px 30px;margin-top:22px}
+.expert p{margin:0;max-width:760px}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:22px;overflow:hidden}
+.etapes>div{background:var(--s1);padding:26px}
+.etapes .mono{color:var(--or)}
+.faq{max-width:880px}.faq details p{margin:12px 0 0;color:var(--mu)}.clair .faq details p{color:#3a4e54}
+.autres{display:flex;flex-wrap:wrap;gap:10px}.autres a{text-decoration:none}
+.tableau{width:100%;border-collapse:collapse;font-size:15.5px}.tableau th,.tableau td{text-align:left;padding:14px 12px;border-top:1px solid var(--ln);vertical-align:top}.tableau th{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);font-weight:500;border-top:0}
+.tableau td:first-child{font-weight:600;white-space:nowrap}
+@media(max-width:640px){.entete{padding:118px 0 56px}.tableau,.tableau tbody,.tableau tr,.tableau td{display:block}.tableau thead{display:none}.tableau tr{border-top:1px solid var(--ln);padding:12px 0}.tableau td{border:0;padding:3px 0}.expert{padding:22px}}
+.jeu img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px}
+.clair .btn,.clair .btn:hover{color:#140904}
+.media16{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px;border:1px solid var(--ln2);background:#0a1c24}
