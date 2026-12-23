@@ -50,7 +50,11 @@
     [/ovh\.net\.?$|ovh\.com\.?$/, "OVHcloud"],
     [/gandi\.net\.?$/, "Gandi"], [/ionos\.|1and1\./, "IONOS"], [/zoho\./, "Zoho Mail"],
     [/protonmail\.ch\.?$/, "Proton Mail"], [/mimecast\./, "Mimecast"], [/pphosted\.com\.?$/, "Proofpoint"],
-    [/o365\.|office365/, "Microsoft 365"], [/infomaniak\./, "Infomaniak"], [/orange\.fr\.?$|wanadoo/, "Orange"],
+    [/o365\.|office365/, "Microsoft 365"],
+    [/mailinblack\./, "Mailinblack (filtrage antispam)"], [/vadesecure\.|\.vade\.com\.?$/, "Vade (filtrage antispam)"],
+    [/altospam\./, "Altospam (filtrage antispam)"], [/barracudanetworks\.com\.?$/, "Barracuda (filtrage antispam)"],
+    [/hornetsecurity\./, "Hornetsecurity (filtrage antispam)"], [/mailcontrol\.com\.?$/, "Forcepoint (filtrage antispam)"],
+    [/trendmicro\./, "Trend Micro (filtrage antispam)"], [/spamtitan\./, "SpamTitan (filtrage antispam)"], [/infomaniak\./, "Infomaniak"], [/orange\.fr\.?$|wanadoo/, "Orange"],
   ];
 
   // --- SPF : compte des recherches DNS (limite de 10)
@@ -83,7 +87,7 @@
     // MX
     const serveurs = mx.answers.map(a => { const [p, h] = a.split(/\s+/); return { p: +p, h: (h || "").replace(/\.$/, "") }; }).sort((a, b) => a.p - b.p);
     if (!serveurs.length || (serveurs.length === 1 && serveurs[0].h === "")) {
-      ajouter("MX", "rouge", "Aucun serveur de messagerie déclaré", "Ce domaine ne déclare pas de serveur pour recevoir des e-mails (enregistrement MX).", "Si vous recevez des e-mails sur ce domaine, il faut ajouter les enregistrements MX de votre fournisseur.");
+      ajouter("MX", "rouge", "Aucun serveur de messagerie déclaré", "Ce domaine ne déclare pas de serveur pour recevoir des e-mails (enregistrement MX) : un e-mail envoyé à une adresse de ce domaine ne peut pas être distribué.", "Vérifiez que vous avez testé le domaine qui figure après le @ de vos adresses e-mail. Si c'est bien lui, il faut ajouter les enregistrements MX de votre fournisseur ou de votre filtre antispam dans la zone DNS.");
     } else {
       const f = [...new Set(serveurs.map(s => (FOURNISSEURS.find(([re]) => re.test(s.h)) || [, null])[1]).filter(Boolean))];
       ajouter("MX", "vert", "Serveurs de messagerie trouvés", serveurs.map(s => `${s.h} (priorité ${s.p})`).join(", ") + (f.length ? `. Fournisseur reconnu : ${f.join(", ")}.` : "."), "");
