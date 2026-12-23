@@ -128,6 +128,36 @@ details[open] summary:after{content:'–'}
 .clair .ui [style*="#c9d6d7"]{color:#c9d6d7!important}
 .clair .ui [style*="color:#ffb070"]{color:#ffb070!important}
 .pill{transition:background .3s}.pill.plein{background:rgba(8,22,30,.9);border-color:rgba(255,255,255,.10)}
+
+/* ---- Smartphones (23/12) ---- */
+html,body{overflow-x:clip}
+.pill .btn .court{display:none}
+.menu-btn{display:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);cursor:pointer;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0}
+.menu-btn i{display:block;width:16px;height:2px;border-radius:2px;background:#fff;transition:transform .2s,opacity .2s}
+.pill.ouvert .menu-btn i:nth-child(1){transform:translateY(6px) rotate(45deg)}.pill.ouvert .menu-btn i:nth-child(2){opacity:0}.pill.ouvert .menu-btn i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.menu-mobile{display:none}
+@media(max-width:760px){
+  .menu-btn{display:flex}
+  .pill .nav{gap:8px}
+  .pill.ouvert .menu-mobile{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:calc(100% + 8px);padding:10px;border-radius:22px;background:rgba(8,22,30,.97);border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+  .menu-mobile a{color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:13px 14px;border-radius:14px}
+  .menu-mobile a:hover,.menu-mobile a:focus-visible{background:rgba(255,255,255,.08)}
+}
+@media(max-width:480px){.pill .btn .long{display:none}.pill .btn .court{display:inline}.pill .brand{font-size:14px}.pill .brand img{width:30px;height:30px}}
+@media(max-width:640px){
+  .sec{padding:72px 0}.plaque>.sec{padding:56px 0}
+  .wrap{padding:0 20px}
+  .card{padding:22px}.card[style*="padding:32px"]{padding:22px!important}
+  .lead{font-size:18px}
+  .pill4>div{padding:20px}
+  .num{font-size:clamp(32px,9vw,52px)}
+  .d2{font-size:clamp(30px,8.4vw,40px)}
+  .card [style*="justify-content:space-between"]{flex-wrap:wrap}
+}
+@media(max-width:520px){
+  .ui [style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}
+  .plaque .pill4:not(.chiffres){grid-template-columns:1fr}
+}
 @media (prefers-reduced-motion:reduce){.rise,.band:before,.live i,.mq .tr,.flow li,.flow .dot{animation:none!important}}
 </style>
 
@@ -139,7 +169,7 @@ details[open] summary:after{content:'–'}
 <video class="media" autoplay muted playsinline preload="auto" poster="assets/accueil/intro-poster.jpg" aria-label="Le logo de 21° Sud Studio sort de la mer, tandis qu'un trait de lave dessine le relief de trois îles"><source src="assets/accueil/intro.webm" type="video/webm"><source src="assets/accueil/intro.mp4" type="video/mp4"></video>
 <div class="scrim"></div>
 <header class="pill"><a class="brand" href="./"><img src="assets/accueil/logo.png" alt="">21° Sud Studio</a>
-<nav class="nav" aria-label="Navigation principale"><a href="#services">Services</a><a href="#produits">Produits</a><a href="#studio">Studio</a><a href="communaute/">Communauté</a><a href="#apropos">À propos</a><a class="btn sm" href="https://calendly.com/21sudstudio/30min" target="_blank" rel="noopener" style="color:#140904">Demander un diagnostic</a></nav></header>
+<nav class="nav" aria-label="Navigation principale"><a href="#services">Services</a><a href="#produits">Produits</a><a href="#studio">Studio</a><a href="communaute/">Communauté</a><a href="#apropos">À propos</a><a class="btn sm" href="https://calendly.com/21sudstudio/30min" target="_blank" rel="noopener" style="color:#140904"><span class="long">Demander un diagnostic</span><span class="court">Diagnostic</span></a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button></nav><nav class="menu-mobile" id="menu-mobile" aria-label="Menu"><a href="#services">Services</a><a href="#produits">Produits</a><a href="#studio">Studio</a><a href="communaute/">Communauté</a><a href="#apropos">À propos</a><a href="#contact">Contact</a></nav></header>
 <div class="band">
 <h1 class="h1x"><span class="rise" style="animation-delay:2.3s">Votre informatique,</span><span class="lt rise" style="animation-delay:2.45s">connectée de bout en bout.</span></h1>
 <p class="sub rise" style="animation-delay:2.7s">Plus de 20 ans de terrain en sécurité, réseaux et téléphonie, et les technologies d'aujourd'hui, IA et automatisation en tête, que j'utilise chaque jour dans mes propres produits.</p>
@@ -172,7 +202,7 @@ details[open] summary:after{content:'–'}
 </div></section>
 <div class="plaque clair"><section id="produits" class="sec"><div class="wrap">
 <div style="display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between;margin-bottom:44px"><div style="flex:1 1 560px;min-width:0"><p class="eb">Produits</p><h2 class="d2">Des logiciels nés du terrain.</h2></div></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:22px"><div class="card nolink" style="padding:32px;gap:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="d2" style="font-size:40px">Ti Kozé</span><span class="chip"><span class="dot or"></span>En développement</span></div><p style="margin:0;color:#c9d6d7">La téléphonie qui comprend vos appels.</p><div class="ui"><div class="bar"><i></i><i></i><i></i><span class="mono" style="margin-left:10px;font-size:11px">Ti Kozé · Ligne PRINCIPALE</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:22px"><div class="card nolink" style="padding:32px;gap:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="d2" style="font-size:40px">Ti Kozé</span><span class="chip"><span class="dot or"></span>En développement</span></div><p style="margin:0;color:#c9d6d7">La téléphonie qui comprend vos appels.</p><div class="ui"><div class="bar"><i></i><i></i><i></i><span class="mono" style="margin-left:10px;font-size:11px">Ti Kozé · Ligne PRINCIPALE</span></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px">
 <div style="background:#0c2129;border:1px solid var(--ln);border-radius:10px;padding:12px"><span class="mono" style="font-size:10.5px">Fiche de la ligne</span><p style="margin:6px 0 2px;font-weight:600">Accueil cabinet</p><p style="margin:0;color:var(--mu);font-size:12px">File « Secrétariat » · 3 agents · SVI 2 choix</p>
 <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:12px"><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#1f5a55"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i><i style="display:block;height:10px;border-radius:2px;background:#3a2a1e"></i></div><p class="mono" style="font-size:10px;margin:8px 0 0;text-transform:none;letter-spacing:0">Carte horaire de l'année · ouvert / fermé</p></div>
@@ -185,14 +215,14 @@ details[open] summary:after{content:'–'}
 <section id="apropos" class="sec"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:56px">
 <div style="flex:1 1 400px;min-width:0"><p class="eb">À propos</p><h2 class="d2">Plus de 20 ans, de l'industrie internationale à l'hôpital.</h2>
 <p class="lead" style="font-size:18px">Administrateur réseau et systèmes, chef de projet, formateur, responsable technique puis directeur technique d'un opérateur télécom et ESN : j'ai travaillé pour des groupes industriels internationaux, le secteur nucléaire, le milieu hospitalier et des ESN. Et je reste à jour : l'IA, l'automatisation et les API font partie de mon quotidien, jusque dans les logiciels et les jeux que je développe. 21° Sud Studio met tout cela à votre service, en direct.</p></div>
-<div style="flex:1 1 480px;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))" class="pill4">
+<div style="flex:1 1 480px;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))" class="pill4 chiffres">
 <div><p class="num">20+</p><p style="margin:8px 0 0;color:var(--mu);font-size:15px">ans en réseaux, systèmes et télécoms</p></div>
 <div><p class="num">≈ 2 000</p><p style="margin:8px 0 0;color:var(--mu);font-size:15px">clients servis par l'équipe technique que j'ai dirigée</p></div>
 <div><p class="num">≈ 300</p><p style="margin:8px 0 0;color:var(--mu);font-size:15px">postes IP déployés pour une collectivité</p></div>
 <div><p class="num">≈ 1 000</p><p style="margin:8px 0 0;color:var(--mu);font-size:15px">utilisateurs formés en milieu hospitalier</p></div>
 </div>
 </div></section></div>
-<section id="studio" class="sec"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:22px">
+<section id="studio" class="sec"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:22px">
 <div class="card nolink" style="padding:0;gap:0"><img src="assets/accueil/fournaise.webp" alt="Fournaise Command : le volcan en éruption au-dessus d'un village côtier, un canon à eau sur la falaise" style="width:100%;aspect-ratio:1376/768;object-fit:cover;display:block"><div style="padding:30px;display:flex;flex-direction:column;gap:12px"><p class="eb" style="margin:0">Studio de jeux</p><h2 class="d2" style="font-size:36px">Des jeux nés des îles.</h2><p style="margin:0;color:var(--mu)">Pandanus en bêta-test, Batay, Zil Kart et Fournaise Command en prototype jouable.</p></div></div>
 <div id="communaute" class="card" style="padding:30px;display:flex;flex-direction:column;gap:16px"><p class="eb" style="margin:0;color:var(--tl)">Communauté Atari VCS</p><h2 class="d2" style="font-size:36px">AUSTI OS et des outils gratuits pour la VCS.</h2><div style="display:flex;gap:18px;align-items:center;background:rgba(6,18,26,.6);border:1px solid var(--ln);border-radius:16px;padding:18px"><img src="assets/accueil/austi.webp" alt="Logo AUSTI OS" style="width:68px;height:68px;object-fit:contain"><p style="margin:0;color:#c9d6d7;font-size:15.5px">AUSTI OS · Companion · USB Creator · Backup. Préserver, documenter, améliorer, partager.</p></div><p style="margin:0;color:var(--mu)">Un projet communautaire, en français et en anglais, après la fermeture du Store Atari.</p><a href="communaute/" style="color:var(--tl);font-weight:600">Rejoindre la communauté →</a></div>
 </div></section>
@@ -221,5 +251,6 @@ details[open] summary:after{content:'–'}
 <script>{const v=document.querySelector('.hero video');if(v&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}}</script>
 <script src="assets/bulle-assistant.js" data-url="https://21sudstudio.tail7dbb1d.ts.net" defer></script>
 <script>{const p=document.querySelector('.pill');const f=()=>p&&p.classList.toggle('plein',scrollY>innerHeight*.5);addEventListener('scroll',f,{passive:true});f();}</script>
+<script>{const p=document.querySelector('.pill'),b=p&&p.querySelector('.menu-btn');if(b){const f=o=>{p.classList.toggle('ouvert',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')};b.addEventListener('click',()=>f(!p.classList.contains('ouvert')));p.querySelectorAll('.menu-mobile a').forEach(a=>a.addEventListener('click',()=>f(false)));addEventListener('keydown',e=>{if(e.key==='Escape')f(false)});}}</script>
 </body>
 </html>

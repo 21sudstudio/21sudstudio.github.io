@@ -90,7 +90,8 @@
   .a21-vue a{color:var(--acc)}
   .a21-points::after{content:"…";animation:a21p 1s steps(3) infinite}
   @keyframes a21p{0%{content:"."}33%{content:".."}66%{content:"…"}}
-  @media (prefers-reduced-motion:reduce){.a21-points::after{animation:none}}`;
+  @media (prefers-reduced-motion:reduce){.a21-points::after{animation:none}}
+  @media (max-width:640px){.a21-bouton{right:12px;bottom:12px;padding:9px 14px;font-size:14px}.a21-panneau{right:12px;bottom:66px;width:calc(100vw - 24px);height:calc(100vh - 90px);height:calc(100dvh - 90px)}}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   const racine = document.createElement("div");
