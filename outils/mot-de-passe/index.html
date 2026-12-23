@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test de mot de passe gratuit — 21° Sud Studio</title>
+<meta name="description" content="Testez gratuitement la robustesse d&#x27;un mot de passe et sa présence dans des fuites connues, sans qu&#x27;il quitte votre navigateur.">
+<link rel="canonical" href="https://21sudstudio.com/outils/mot-de-passe/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="21° Sud Studio">
+<meta property="og:title" content="Test de mot de passe gratuit — 21° Sud Studio">
+<meta property="og:description" content="Testez gratuitement la robustesse d&#x27;un mot de passe et sa présence dans des fuites connues, sans qu&#x27;il quitte votre navigateur.">
+<meta property="og:url" content="https://21sudstudio.com/outils/mot-de-passe/">
+<meta property="og:image" content="https://21sudstudio.com/assets/accueil/intro-poster.jpg">
+<meta name="theme-color" content="#06121a">
+<link rel="icon" href="../../favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/img/favicon.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/pages.css">
+</head>
+<body>
+<div class="pg">
+<header class="pill plein"><a class="brand" href="../../"><img src="../../assets/accueil/logo.png" alt="">21° Sud Studio</a>
+<nav class="nav" aria-label="Navigation principale"><a href="../../services/">Services</a><a href="../../produits/">Produits</a><a href="../../outils/">Outils</a><a href="../../studio/">Studio</a><a href="../../communaute/">Communauté</a><a class="btn sm" href="https://calendly.com/21sudstudio/30min" target="_blank" rel="noopener" style="color:#140904"><span class="long">Demander un diagnostic</span><span class="court">Diagnostic</span></a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button></nav>
+<nav class="menu-mobile" id="menu-mobile" aria-label="Menu"><a href="../../">Accueil</a><a href="../../services/">Services</a><a href="../../produits/">Produits</a><a href="../../outils/">Outils gratuits</a><a href="../../studio/">Studio</a><a href="../../communaute/">Communauté</a><a href="../../#apropos">À propos</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section class="entete"><div class="wrap"><nav class="fil" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span aria-hidden="true">/</span><a href="../">Outils gratuits</a><span aria-hidden="true">/</span><span aria-current="page">Mot de passe</span></nav><nav class="outils-nav" aria-label="Outils gratuits"><a href="../">Messagerie</a><a href="../mot-de-passe/" aria-current="page">Mot de passe</a><a href="../certificat/">Certificat HTTPS</a></nav><p class="eb">Outil gratuit</p>
+<h1 class="d1">Votre mot de passe tient-il la route ?</h1>
+<p class="lead">Tapez un mot de passe : l'outil estime en direct le temps qu'il faudrait pour le casser, puis vérifie s'il circule déjà dans des fuites de données.</p>
+<form class="de-form" id="mdp-form" autocomplete="off" novalidate><label class="sr-only" for="mdp-champ">Mot de passe à tester</label>
+<div class="mdp-saisie"><input id="mdp-champ" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Votre mot de passe"><button class="mdp-voir" id="mdp-voir" type="button" aria-pressed="false">Afficher</button></div>
+<button class="btn" type="submit">Vérifier les fuites</button></form>
+<p class="de-aide">Votre mot de passe ne quitte jamais votre navigateur et n'est conservé nulle part. Pour les fuites, seuls les 5 premiers caractères de son empreinte chiffrée sont envoyés au service Have I Been Pwned, qui renvoie des centaines de résultats possibles : il ne peut pas savoir lequel est le vôtre.</p>
+</div></section>
+<div class="plaque clair"><section class="sec"><div class="wrap">
+<div id="mdp-res" aria-live="polite"></div>
+<div style="margin-top:8px"><p class="eb">Les bons réflexes</p><h2 class="d2" style="margin-bottom:36px">Quatre règles qui valent mieux que tous les symboles.</h2>
+<div class="etapes">
+<div><span class="mono">Longueur</span><h3 class="d3" style="margin:10px 0 8px">14 caractères et plus</h3><p style="margin:0;color:var(--mu)">Chaque caractère en plus multiplie le travail de l'attaquant. Une phrase de passe d'au moins cinq mots sans lien entre eux est longue et facile à retenir.</p></div>
+<div><span class="mono">Unicité</span><h3 class="d3" style="margin:10px 0 8px">Un mot de passe par compte</h3><p style="margin:0;color:var(--mu)">Quand un site se fait voler sa base, les pirates essaient le même mot de passe partout ailleurs.</p></div>
+<div><span class="mono">Gestionnaire</span><h3 class="d3" style="margin:10px 0 8px">Ne plus rien retenir</h3><p style="margin:0;color:var(--mu)">Un gestionnaire de mots de passe crée et retient pour vous des mots de passe longs et uniques.</p></div>
+<div><span class="mono">2FA</span><h3 class="d3" style="margin:10px 0 8px">La double authentification</h3><p style="margin:0;color:var(--mu)">Un code sur votre téléphone en plus du mot de passe : même volé, il ne suffit plus.</p></div>
+</div></div>
+</div></section></div>
+<section class="sec" style="border-top:0"><div class="wrap"><p class="eb">Les autres outils</p><h2 class="d2" style="margin-bottom:36px">Gratuits, sans inscription</h2>
+<div class="grille"><a class="card prest" href="../"><span class="mono">Outil gratuit</span><h3 class="d3">Diagnostic e-mail</h3><p>Vérifiez les réglages qui évitent le spam et l'usurpation de votre domaine : MX, SPF, DKIM, DMARC.</p><span class="ghost" style="margin-top:auto">Ouvrir <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="card prest" href="../certificat/"><span class="mono">Outil gratuit</span><h3 class="d3">Certificats HTTPS</h3><p>L'échéance des certificats de votre site et les sous-domaines visibles publiquement.</p><span class="ghost" style="margin-top:auto">Ouvrir <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></div></section>
+<section id="contact" style="padding:72px 0 112px"><div class="wrap">
+<div class="card" style="padding:56px;background:linear-gradient(135deg,rgba(255,138,61,.16),rgba(10,28,36,.9) 55%);border-color:rgba(255,138,61,.35);display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;justify-content:space-between">
+<div style="flex:1 1 520px;min-width:0"><h2 class="d2">Sécurisez les accès de votre équipe</h2><p class="lead" style="margin-top:16px">Politique de mots de passe, gestionnaire partagé, double authentification : Nicolas vous aide à mettre en place des règles simples que l'équipe respectera.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="https://calendly.com/21sudstudio/30min" target="_blank" rel="noopener">Réserver un diagnostic <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="ghost" href="mailto:contact@21sudstudio.com">contact@21sudstudio.com</a></div>
+</div></div></section>
+</main>
+<script src="../../assets/outils/mot-de-passe.js" defer></script>
+<footer class="ft"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:28px 64px;justify-content:space-between">
+<div style="max-width:360px"><a class="brand" href="../../"><img src="../../assets/accueil/logo.png" alt="">21° Sud Studio</a><p style="margin:16px 0 0">Services informatiques, produits logiciels et studio de jeux. Plus de 20 ans d'expérience, à distance et en horaires décalés.</p></div>
+<div style="display:flex;gap:56px;flex-wrap:wrap">
+<div style="display:flex;flex-direction:column;gap:8px"><span class="mono">Entreprise</span><a href="../../services/">Services</a><a href="../../produits/">Produits</a><a href="../../outils/">Outils gratuits</a><a href="../../#apropos">À propos</a></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="mono">Studio</span><a href="../../studio/">Jeux</a><a href="../../communaute/">Communauté Atari</a><a href="https://discord.gg/Tw2jDEnrnD" target="_blank" rel="noopener">Discord</a></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="mono">Contact</span><a href="mailto:contact@21sudstudio.com">contact@21sudstudio.com</a><a href="https://www.youtube.com/@21SudStudio" target="_blank" rel="noopener">YouTube</a><a href="https://github.com/21sudstudio" target="_blank" rel="noopener">GitHub</a></div>
+</div>
+<div style="flex-basis:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--ln);padding-top:22px;font-size:14px"><span>© 2027 21° Sud Studio</span><span><a href="../../mentions-legales/">Mentions légales</a> · <a href="../../confidentialite/">Confidentialité</a></span></div>
+</div></footer>
+</div>
+<script src="../../assets/bulle-assistant.js" data-url="https://21sudstudio.tail7dbb1d.ts.net" defer></script>
+<script>{const p=document.querySelector('.pill'),b=p&&p.querySelector('.menu-btn');if(b){const f=o=>{p.classList.toggle('ouvert',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')};b.addEventListener('click',()=>f(!p.classList.contains('ouvert')));p.querySelectorAll('.menu-mobile a').forEach(a=>a.addEventListener('click',()=>f(false)));addEventListener('keydown',ev=>{if(ev.key==='Escape')f(false)});}}</script>
+</body>
+</html>
