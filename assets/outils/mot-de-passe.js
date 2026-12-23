@@ -111,7 +111,8 @@
     if (verifie() && window.Analyses21) {
       const n3 = SOURCES.filter(([k]) => res[k] > 0).length;
       Analyses21.enregistrer("mdp", "mdp", `Test de mot de passe (mot de passe non transmis) : niveau « ${nom} », ${a.n} caractères ; ` +
-        (n3 ? `trouvé dans ${n3} base${n3 > 1 ? "s" : ""} de fuites sur 3.` : "absent des bases de fuites consultées."));
+        (n3 ? `trouvé dans ${n3} base${n3 > 1 ? "s" : ""} de fuites sur 3.` : "absent des bases de fuites consultées.") +
+        " Niveaux : très faible, faible, correct, solide, excellent, selon la longueur, les types de caractères et les motifs prévisibles ; moins de 16 caractères plafonne au niveau « Correct » (« Trop court ») ; trouvé dans une fuite = « Compromis ».");
     }
   }
 

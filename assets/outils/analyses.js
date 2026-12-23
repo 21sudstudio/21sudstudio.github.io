@@ -9,7 +9,7 @@
   function enregistrer(outil, id, texte) {
     try {
       const l = lire().filter(a => !(a.outil === outil && a.id === id));
-      l.push({ outil, id, texte: String(texte).slice(0, 480), t: Date.now() });
+      l.push({ outil, id, texte: String(texte).slice(0, 680), t: Date.now() });
       localStorage.setItem(CLE, JSON.stringify(l.slice(-4)));
       dispatchEvent(new CustomEvent("a21:analyse"));
     } catch (e) { }

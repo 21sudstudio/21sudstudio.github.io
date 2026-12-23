@@ -86,7 +86,9 @@
       `<div class="de-suite"><p><strong>Un certificat valide ne suffit pas.</strong> Versions de TLS, en-têtes de sécurité, services exposés : pour un vrai bilan de ce que votre domaine montre à Internet, réservez un diagnostic avec Nicolas.</p><div class="de-btns">${window.Analyses21 ? Analyses21.bouton() : ""}<a class="btn" href="https://calendly.com/21sudstudio/30min" target="_blank" rel="noopener">Réserver un diagnostic</a></div></div>`;
     if (window.Analyses21) Analyses21.enregistrer("certificat", d, `Certificats HTTPS de ${d} : ` +
       (principal ? `${titre.toLowerCase()}, ${jours(principal)} jours restants (émis par ${principal.issuer?.friendly_name || "une autorité inconnue"}) ; adresse www ${www ? "couverte" : "non couverte"}` : "aucun certificat valide trouvé") +
-      ` ; ${liste.length} sous-domaine${liste.length > 1 ? "s" : ""} visible${liste.length > 1 ? "s" : ""} publiquement.`);
+      ` ; ${liste.length} sous-domaine${liste.length > 1 ? "s" : ""} visible${liste.length > 1 ? "s" : ""} publiquement.` +
+      ` Cet outil ne donne pas de note sur 100 : la jauge montre les jours restants sur 90, durée habituelle d'un certificat renouvelé automatiquement, et se vide à l'approche de l'échéance ; c'est normal.` +
+      (points.some(p => p[1] === "rouge" || p[1] === "orange") || !principal ? "" : " Rien à corriger."));
     const jg = zone.querySelector(".de-jauge"), v = principal ? Math.max(4, Math.min(100, Math.round(jours(principal) / 90 * 100))) : 100;
     if (doux()) requestAnimationFrame(() => requestAnimationFrame(() => jg.style.setProperty("--v", v))); else jg.style.setProperty("--v", v);
   }

@@ -200,8 +200,11 @@
     if (window.Analyses21) {
       const revoir = r.points.filter(p => p.niveau === "rouge" || p.niveau === "orange").map(p => p.titre);
       const enPlace = r.points.filter(p => p.niveau === "vert").map(p => p.rubrique);
+      const perdus = r.points.filter(p => p.niveau !== "vert" && POIDS[p.rubrique] && !(r.sansMail && p.rubrique !== "MX" && p.rubrique !== "SPF" && p.rubrique !== "DMARC"))
+        .map(p => `${p.rubrique === "Chiffrement" ? "MTA-STS" : p.rubrique} « ${COURT[p.titre] || p.titre} » −${p.niveau === "orange" ? POIDS[p.rubrique] / 2 : POIDS[p.rubrique]}`);
       Analyses21.enregistrer("email", r.domaine, `Diagnostic e-mail du domaine ${r.domaine} : note ${note} (${score}/100). ` +
-        (revoir.length ? `À revoir : ${revoir.join(" ; ")}.` : "Aucun réglage à revoir.") + (enPlace.length ? ` En place : ${enPlace.join(", ")}.` : "") + (four ? ` Messagerie hébergée chez ${four}.` : ""));
+        (revoir.length ? `À revoir : ${revoir.join(" ; ")}.` : "Aucun réglage à revoir.") + (enPlace.length ? ` En place : ${enPlace.join(", ")}.` : "") + (four ? ` Messagerie hébergée chez ${four}.` : "") +
+        ` Barème sur 100 : MX 15, SPF 30, DKIM 20, DMARC 30, MTA-STS 5 (option) ; un réglage à renforcer compte pour moitié.` + (perdus.length ? ` Points perdus : ${perdus.join(", ")}.` : ""));
     }
     const j = zone.querySelector(".de-jauge"), c = zone.querySelector(".de-compte");
     if (!doux()) { j.style.setProperty("--v", score); c.textContent = score; return; }

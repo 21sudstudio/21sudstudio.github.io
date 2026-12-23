@@ -127,7 +127,7 @@
       if (t) d.insertAdjacentHTML("beforeend", `<p class="fe-details">${echapper(t)} <span class="fe-auto">(traduction automatique)</span></p>`);
     }, true);
     if (window.Analyses21) Analyses21.enregistrer("fuite", "adresse", `Fuites d'adresse e-mail (adresse non transmise) : trouvée dans ${n} fuite${n > 1 ? "s" : ""}` +
-      (avecMdp ? `, dont ${avecMdp} avec des mots de passe` : "") + (rq ? ` ; risque ${rq[0].toLowerCase()}` : "") +
+      (avecMdp ? `, dont ${avecMdp} avec des mots de passe` : "") + (rq ? ` ; risque ${rq[0].toLowerCase()}${r.risque.risk_score ? " (indice " + r.risque.risk_score + "/100 calculé par XposedOrNot selon le nombre de fuites et la sensibilité des données)" : ""}` : "") +
       (tri.length ? `. Données exposées : ${tri.slice(0, 6).map(([d]) => fr(d).toLowerCase()).join(", ")}.` : "."));
     const plus = zone.querySelector(".fe-plus");
     plus && plus.addEventListener("click", () => { zone.querySelector(".fe-liste").insertAdjacentHTML("beforeend", liste.slice(PREMIERS).map(ligne).join("")); plus.remove(); });
