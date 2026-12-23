@@ -200,6 +200,16 @@
   async function lancer(v) {
     const d = nettoyerDomaine(v);
     if (!d) { zone.innerHTML = '<div class="de-carte de-orange">Indiquez un nom de domaine valide, par exemple <strong>votre-entreprise.fr</strong>, ou une adresse e-mail.</div>'; champ.focus(); return; }
+    // Frein léger (navigateur) : 5 s entre deux analyses, 10 analyses par tranche de 10 minutes
+    const now = Date.now(); let h = [];
+    try { h = JSON.parse(localStorage.getItem("de-historique") || "[]").filter(t => now - t < 600000); } catch (e) { }
+    if (h.length && now - h[h.length - 1] < 5000) { zone.innerHTML = '<div class="de-carte de-orange">Une analyse vient d\'être lancée : patientez quelques secondes avant la suivante.</div>'; return; }
+    if (h.length >= 10) {
+      const min = Math.max(1, Math.ceil((600000 - (now - h[0])) / 60000));
+      zone.innerHTML = `<div class="de-carte de-orange"><strong>Beaucoup de tests d'un coup.</strong> Réessayez dans ${min} minute${min > 1 ? "s" : ""}, ou <a href="https://calendly.com/21sudstudio/30min" target="_blank" rel="noopener">réservez un diagnostic</a> pour analyser plusieurs domaines ensemble.</div>`;
+      return;
+    }
+    h.push(now); try { localStorage.setItem("de-historique", JSON.stringify(h)); } catch (e) { }
     champ.value = d; bouton.disabled = true; bouton.textContent = "Analyse…";
     attente(d);
     zone.scrollIntoView({ behavior: doux() ? "smooth" : "auto", block: "start" });
