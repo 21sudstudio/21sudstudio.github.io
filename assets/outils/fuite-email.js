@@ -28,6 +28,37 @@
   const RISQUE = { critical: ["Critique", "rouge"], high: ["Élevé", "rouge"], medium: ["Moyen", "orange"], low: ["Faible", "vert"] };
   const MDP = { plaintext: ["Mot de passe en clair", "rouge"], easytocrack: ["Mot de passe facile à retrouver", "rouge"], hardtocrack: ["Mot de passe chiffré", "orange"], unknown: ["", ""] };
   const fr = d => DONNEES[d] || d;
+  const SECTEURS = {
+    "Retail": "commerce", "Information Technology": "informatique", "Entertainment": "divertissement", "Healthcare": "santé",
+    "Finance": "finance", "Education": "éducation", "Food": "restauration", "Transport": "transport", "Telecommunications": "télécoms",
+    "Government": "administration", "News": "presse", "Music": "musique", "Hospitality": "hôtellerie", "Manufacturing": "industrie",
+    "Electronics": "électronique", "Energy": "énergie", "Sports": "sport", "Non-profit": "associatif", "Pharmaceutical": "pharmacie",
+    "Construction": "construction", "Agriculture": "agriculture", "Aerospace": "aéronautique", "Mining": "mines", "Environment": "environnement",
+    "Miscellaneous": "divers", "Social Media": "réseaux sociaux", "Gaming": "jeux vidéo", "Travel": "voyage", "Dating": "rencontres"
+  };
+  const ETAT_MDP = { plaintext: "Les mots de passe étaient stockés en clair : ils sont directement lisibles.", easytocrack: "Les mots de passe étaient mal protégés : ils se retrouvent facilement.", hardtocrack: "Les mots de passe étaient chiffrés avec une méthode robuste : difficiles à retrouver, sauf s'ils étaient simples." };
+  // Résumé en français construit à partir des données de la fuite (la description fournie par la source est en anglais)
+  function resume(b) {
+    const nb = +b.xposed_records || 0, secteur = SECTEURS[b.industry] || (b.industry ? String(b.industry).toLowerCase() : "");
+    const donnees = String(b.xposed_data || "").split(";").map(x => x.trim()).filter(Boolean).map(x => fr(x).toLowerCase());
+    let t = `${b.breach}${b.domain ? " (" + b.domain + ")" : ""}${secteur ? ", secteur " + secteur : ""}, a subi une fuite de données${b.xposed_date ? " en " + b.xposed_date : ""}.`;
+    if (nb) t += ` ${nb.toLocaleString("fr-FR")} compte${nb > 1 ? "s ont été exposés" : " a été exposé"}.`;
+    if (donnees.length) t += ` Données concernées : ${donnees.join(", ")}.`;
+    if (ETAT_MDP[b.password_risk] && /mots de passe/.test(donnees.join(" "))) t += " " + ETAT_MDP[b.password_risk];
+    return t;
+  }
+  // Traduction automatique du récit détaillé, seulement si le navigateur sait traduire sur l'appareil (aucun envoi)
+  let traducteur;
+  async function traduire(texte) {
+    try {
+      if (!("Translator" in self)) return null;
+      if (traducteur === undefined) {
+        const dispo = await Translator.availability({ sourceLanguage: "en", targetLanguage: "fr" });
+        traducteur = dispo === "available" ? await Translator.create({ sourceLanguage: "en", targetLanguage: "fr" }) : null;
+      }
+      return traducteur ? await traducteur.translate(texte) : null;
+    } catch (e) { return null; }
+  }
 
   function valide(v) {
     v = v.trim().toLowerCase();
@@ -74,7 +105,7 @@
     const ligne = b => {
       const m = MDP[b.password_risk] || MDP.unknown;
       const d = String(b.xposed_data || "").split(";").map(x => x.trim()).filter(Boolean).map(x => `<span class="${SENSIBLES.includes(x) ? "fe-sens" : ""}">${echapper(fr(x))}</span>`).join("");
-      return `<li class="fe-fuite"><div class="fe-fuite-tete"><strong>${echapper(b.breach)}</strong><span class="mono">${echapper(b.xposed_date || "")}${b.domain ? " · " + echapper(b.domain) : ""}</span>${m[0] ? `<em class="de-${m[1]}">${m[0]}</em>` : ""}</div><div class="fe-donnees">${d}</div>${b.details ? `<details class="de-tech"><summary>Que s'est-il passé ?</summary><p class="fe-details" lang="en">${echapper(b.details)}</p></details>` : ""}</li>`;
+      return `<li class="fe-fuite"><div class="fe-fuite-tete"><strong>${echapper(b.breach)}</strong><span class="mono">${echapper(b.xposed_date || "")}${b.domain ? " · " + echapper(b.domain) : ""}</span>${m[0] ? `<em class="de-${m[1]}">${m[0]}</em>` : ""}</div><div class="fe-donnees">${d}</div><details class="de-tech"${b.details ? ` data-recit="${echapper(b.details)}"` : ""}><summary>Que s'est-il passé ?</summary><p class="fe-details">${echapper(resume(b))}</p></details></li>`;
     };
     const PREMIERS = 10;
     zone.innerHTML =
@@ -85,6 +116,14 @@
       `<h3 class="de-titre">Les fuites, de la plus récente à la plus ancienne</h3><ul class="fe-liste">${liste.slice(0, PREMIERS).map(ligne).join("")}</ul>` +
       (n > PREMIERS ? `<button class="ghost fe-plus" type="button">Afficher les ${n - PREMIERS} autres fuites</button>` : "") +
       `<p class="ce-note">Source : XposedOrNot, base publique et gratuite de fuites de données. Pour un second avis, vous pouvez aussi vérifier votre adresse sur <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener">haveibeenpwned.com</a>.</p>`;
+    // À l'ouverture, ajoute le récit traduit si le navigateur le permet
+    zone.addEventListener("toggle", async ev => {
+      const d = ev.target;
+      if (!d.open || !d.dataset || !d.dataset.recit || d.dataset.fait) return;
+      d.dataset.fait = "1";
+      const t = await traduire(d.dataset.recit);
+      if (t) d.insertAdjacentHTML("beforeend", `<p class="fe-details">${echapper(t)} <span class="fe-auto">(traduction automatique)</span></p>`);
+    }, true);
     const plus = zone.querySelector(".fe-plus");
     plus && plus.addEventListener("click", () => { zone.querySelector(".fe-liste").insertAdjacentHTML("beforeend", liste.slice(PREMIERS).map(ligne).join("")); plus.remove(); });
     const jg = zone.querySelector(".de-jauge"), v = Math.max(8, Math.min(100, r.risque && +r.risque.risk_score || n * 10));
