@@ -136,6 +136,25 @@ a.de-tuile:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(11,32,39
 .mdp-sources li.de-vert b{color:#2fd08f}.mdp-sources li.de-gris b{color:#a9bcbf}
 .mdp-astuce{display:block;margin-top:12px;padding:16px 20px;border-radius:14px;background:#0b2027;color:#eef4f3;text-decoration:none;border:1px solid rgba(255,138,61,.4)}
 .clair .mdp-astuce,.mdp-astuce{color:#eef4f3}.mdp-astuce b{color:var(--or)}.mdp-astuce:hover{border-color:var(--or)}
+.sombre{display:flex;flex-wrap:wrap;gap:36px 48px;align-items:stretch;padding:48px;border-radius:28px;background:radial-gradient(120% 120% at 100% 0%,#2a1236,#0a1016 60%);border:1px solid rgba(180,120,255,.25)}
+.sombre-txt{flex:3 1 420px;min-width:0}.sombre .eb{color:#c9a6ff}
+.sombre-liste{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.sombre-liste li{display:grid;gap:2px;padding-left:16px;border-left:2px solid rgba(201,166,255,.5)}.sombre-liste span{color:var(--mu)}
+.sombre-offre{flex:2 1 300px;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(201,166,255,.35)}
+.sombre-offre ul{margin:0 0 8px;padding:0;list-style:none;display:grid;gap:10px}
+.sombre-offre li{padding-left:24px;position:relative;color:#d9e3e4}.sombre-offre li::before{content:"✓";position:absolute;left:0;color:#c9a6ff;font-weight:700}
+.sombre-offre .btn{align-self:flex-start;margin-top:auto}
+@media(max-width:600px){.sombre{padding:28px 22px}}
+.fe-liste{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.fe-fuite{padding:16px 20px;border-radius:16px;background:#fff;border:1px solid var(--ln)}
+.fe-fuite-tete{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.fe-fuite-tete strong{font-size:17px}.fe-fuite-tete .mono{font-size:12.5px;color:#6b7d82}
+.fe-fuite-tete em{margin-left:auto;font-style:normal;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
+.fe-donnees{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fe-donnees span{padding:3px 10px;border-radius:99px;background:#eef3f7;color:#3a4e54;font-size:13px}.fe-donnees span.fe-sens{background:#fde8e8;color:#b83232}
+.fe-details{margin:8px 0 0;color:#56696e;font-size:14px}
+.fe-plus{justify-self:start;margin-top:4px;color:var(--tx);border-color:var(--ln)}
+.de-tuile strong{overflow-wrap:anywhere}
 .ce-note{color:#56696e;font-size:14.5px;margin:6px 0 0;max-width:780px}
 .ce-table{overflow-x:auto;border-radius:16px;border:1px solid var(--ln);background:#fff}
 .ce-table table{width:100%;border-collapse:collapse;font-size:14.5px}
