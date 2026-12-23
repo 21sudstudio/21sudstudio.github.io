@@ -196,7 +196,13 @@
       `<div class="de-tuiles">${tuiles}</div>` +
       `<h3 class="de-titre">${aFaire ? `${aFaire} réglage${aFaire > 1 ? "s" : ""} à revoir, puis ce qui va bien` : "Le détail, point par point"}</h3>` +
       `<div class="de-cartes">${cartes}</div>` +
-      `<div class="de-suite"><p><strong>Ce test ne voit que la surface.</strong> Il lit les informations publiques de votre domaine. Pour vérifier vos envois réels, vos outils et votre messagerie, réservez un diagnostic avec Nicolas.</p><a class="btn" href="https://calendly.com/21sudstudio/30min" target="_blank" rel="noopener">Réserver un diagnostic</a></div>`;
+      `<div class="de-suite"><p><strong>Ce test ne voit que la surface.</strong> Il lit les informations publiques de votre domaine. Pour vérifier vos envois réels, vos outils et votre messagerie, réservez un diagnostic avec Nicolas.</p><div class="de-btns">${window.Analyses21 ? Analyses21.bouton() : ""}<a class="btn" href="https://calendly.com/21sudstudio/30min" target="_blank" rel="noopener">Réserver un diagnostic</a></div></div>`;
+    if (window.Analyses21) {
+      const revoir = r.points.filter(p => p.niveau === "rouge" || p.niveau === "orange").map(p => p.titre);
+      const enPlace = r.points.filter(p => p.niveau === "vert").map(p => p.rubrique);
+      Analyses21.enregistrer("email", r.domaine, `Diagnostic e-mail du domaine ${r.domaine} : note ${note} (${score}/100). ` +
+        (revoir.length ? `À revoir : ${revoir.join(" ; ")}.` : "Aucun réglage à revoir.") + (enPlace.length ? ` En place : ${enPlace.join(", ")}.` : "") + (four ? ` Messagerie hébergée chez ${four}.` : ""));
+    }
     const j = zone.querySelector(".de-jauge"), c = zone.querySelector(".de-compte");
     if (!doux()) { j.style.setProperty("--v", score); c.textContent = score; return; }
     requestAnimationFrame(() => requestAnimationFrame(() => j.style.setProperty("--v", score)));

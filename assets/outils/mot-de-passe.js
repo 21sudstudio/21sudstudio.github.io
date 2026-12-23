@@ -106,7 +106,13 @@
       (verifie() ? `<ul class="mdp-sources">${SOURCES.map(([k, nom, taille]) => `<li class="${res[k] > 0 ? "de-rouge" : res[k] === 0 ? "de-vert" : "de-gris"}"><b>${res[k] > 0 ? "✕ Trouvé" : res[k] === 0 ? "✓ Absent" : "– Indisponible"}</b> ${nom}<span>${k === "hibp" && res[k] > 0 ? res[k].toLocaleString("fr-FR") + " fois" : taille}</span></li>`).join("")}</ul>`
         : `<p class="mdp-fuite">Fuites connues : pas encore vérifié. Cliquez sur « Vérifier les fuites » : trois bases indépendantes sont consultées.</p>`) + `</div>` +
       `<ul class="mdp-conseils">${conseils.map(x => `<li>${x}</li>`).join("")}</ul>` +
-      `<a class="mdp-astuce" href="#coffre"><b>Un seul mot de passe à retenir.</b> Un gestionnaire de mots de passe crée et garde pour vous un mot de passe long et différent pour chaque compte. Voir comment ça marche <span aria-hidden="true">↓</span></a>`;
+      `<a class="mdp-astuce" href="#coffre"><b>Un seul mot de passe à retenir.</b> Un gestionnaire de mots de passe crée et garde pour vous un mot de passe long et différent pour chaque compte. Voir comment ça marche <span aria-hidden="true">↓</span></a>` +
+      (verifie() && window.Analyses21 ? `<div class="de-btns" style="margin-top:12px">${Analyses21.bouton()}</div>` : "");
+    if (verifie() && window.Analyses21) {
+      const n3 = SOURCES.filter(([k]) => res[k] > 0).length;
+      Analyses21.enregistrer("mdp", "mdp", `Test de mot de passe (mot de passe non transmis) : niveau « ${nom} », ${a.n} caractères ; ` +
+        (n3 ? `trouvé dans ${n3} base${n3 > 1 ? "s" : ""} de fuites sur 3.` : "absent des bases de fuites consultées."));
+    }
   }
 
   async function sha1(t) {

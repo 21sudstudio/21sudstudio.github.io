@@ -83,6 +83,7 @@
     if (!n) {
       zone.innerHTML = `<div class="de-score de-vert"><div class="de-jauge" style="--v:100"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="de-arc" cx="60" cy="60" r="52" pathLength="100"/></svg><div class="de-note"><b>0</b><span>fuite</span></div></div>` +
         `<div class="de-verdict"><span class="mono">Résultat pour ${echapper(email)}</span><h3>Aucune fuite publique connue</h3><p>Cette adresse n'apparaît dans aucune des fuites publiques recensées. Bonne nouvelle, mais pas une garantie : les identifiants volés par des logiciels espions et les bases revendues en privé n'y figurent pas.</p></div></div>`;
+      if (window.Analyses21) Analyses21.enregistrer("fuite", "adresse", "Fuites d'adresse e-mail (adresse non transmise) : aucune fuite publique connue.");
       return;
     }
     // Types de données exposées : nombre de fuites par type
@@ -115,6 +116,7 @@
       `<h3 class="de-titre">Que faire maintenant</h3><ul class="mdp-conseils">${conseils.map(c => `<li>${c}</li>`).join("")}</ul>` +
       `<h3 class="de-titre">Les fuites, de la plus récente à la plus ancienne</h3><ul class="fe-liste">${liste.slice(0, PREMIERS).map(ligne).join("")}</ul>` +
       (n > PREMIERS ? `<button class="ghost fe-plus" type="button">Afficher les ${n - PREMIERS} autres fuites</button>` : "") +
+      `<div class="de-suite"><p><strong>Besoin d'aide pour réagir ?</strong> Nicolas peut regarder avec vous ce qui est exposé et sécuriser vos comptes, ou surveiller toutes les adresses de votre entreprise.</p><div class="de-btns">${window.Analyses21 ? Analyses21.bouton() : ""}<a class="btn" href="https://calendly.com/21sudstudio/30min" target="_blank" rel="noopener">Réserver un diagnostic</a></div></div>` +
       `<p class="ce-note">Source : XposedOrNot, base publique et gratuite de fuites de données. Pour un second avis, vous pouvez aussi vérifier votre adresse sur <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener">haveibeenpwned.com</a>.</p>`;
     // À l'ouverture, ajoute le récit traduit si le navigateur le permet
     zone.addEventListener("toggle", async ev => {
@@ -124,6 +126,9 @@
       const t = await traduire(d.dataset.recit);
       if (t) d.insertAdjacentHTML("beforeend", `<p class="fe-details">${echapper(t)} <span class="fe-auto">(traduction automatique)</span></p>`);
     }, true);
+    if (window.Analyses21) Analyses21.enregistrer("fuite", "adresse", `Fuites d'adresse e-mail (adresse non transmise) : trouvée dans ${n} fuite${n > 1 ? "s" : ""}` +
+      (avecMdp ? `, dont ${avecMdp} avec des mots de passe` : "") + (rq ? ` ; risque ${rq[0].toLowerCase()}` : "") +
+      (tri.length ? `. Données exposées : ${tri.slice(0, 6).map(([d]) => fr(d).toLowerCase()).join(", ")}.` : "."));
     const plus = zone.querySelector(".fe-plus");
     plus && plus.addEventListener("click", () => { zone.querySelector(".fe-liste").insertAdjacentHTML("beforeend", liste.slice(PREMIERS).map(ligne).join("")); plus.remove(); });
     const jg = zone.querySelector(".de-jauge"), v = Math.max(8, Math.min(100, r.risque && +r.risque.risk_score || n * 10));
