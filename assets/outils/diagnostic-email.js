@@ -148,28 +148,70 @@
   }
 
   const ICONES = { vert: "✓", orange: "!", rouge: "✕", gris: "–" };
+  const COURT = {
+    "Aucun serveur de messagerie déclaré": "Absent", "Serveurs de messagerie trouvés": "En place",
+    "Pas d'enregistrement SPF": "Absent", "Plusieurs enregistrements SPF": "En double", "SPF présent et strict": "Strict",
+    "SPF sans règle finale": "Incomplet", "SPF qui autorise tout le monde": "Ouvert à tous", "SPF neutre": "Neutre",
+    "SPF présent (mode souple)": "Souple", "SPF trop complexe": "Trop complexe",
+    "Pas de politique DMARC": "Absent", "DMARC en protection maximale": "Rejet", "DMARC en observation seulement": "Observation",
+    "DMARC actif (quarantaine)": "Quarantaine", "DMARC mal formé": "Mal formé", "Plusieurs enregistrements DMARC": "En double",
+    "Signature DKIM trouvée": "Trouvée", "Signature DKIM non trouvée": "Non trouvée",
+    "MTA-STS activé": "Activé", "MTA-STS non activé": "Optionnel"
+  };
+  const NOMS = { MX: "Réception", SPF: "Expéditeurs autorisés", DKIM: "Signature", DMARC: "Anti-usurpation", Chiffrement: "Chiffrement" };
+  const POIDS = { MX: 15, SPF: 30, DKIM: 20, DMARC: 30, Chiffrement: 5 };
+  const RANG = { rouge: 0, orange: 1, vert: 2, gris: 3 };
+  const doux = () => !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   function afficher(r) {
     if (r.inexistant) { zone.innerHTML = `<div class="de-carte de-rouge"><strong>Ce domaine n'existe pas.</strong> Vérifiez l'orthographe de « ${echapper(r.domaine)} ».</div>`; return; }
+    const score = Math.round(r.points.reduce((t, p) => t + (POIDS[p.rubrique] || 0) * (p.niveau === "vert" ? 1 : p.niveau === "orange" ? .5 : 0), 0));
+    const note = score >= 90 ? "A" : score >= 75 ? "B" : score >= 55 ? "C" : score >= 35 ? "D" : "E";
     const rouges = r.points.filter(p => p.niveau === "rouge").length, oranges = r.points.filter(p => p.niveau === "orange").length;
-    const bilan = rouges ? ["rouge", `${rouges} point${rouges > 1 ? "s" : ""} à corriger en priorité`, "Vos e-mails risquent de finir en spam et votre domaine peut plus facilement être usurpé."]
-      : oranges ? ["orange", "Une bonne base, à renforcer", "La configuration fonctionne, mais quelques réglages amélioreraient la protection de votre domaine."]
-      : ["vert", "Configuration solide", "Les protections essentielles sont en place. Pensez à suivre les rapports DMARC dans la durée."];
-    zone.innerHTML = `<div class="de-bilan de-${bilan[0]}"><span class="mono">Résultat pour ${echapper(r.domaine)}</span><h3 class="d3">${bilan[1]}</h3><p>${bilan[2]}</p></div>` +
-      r.points.map(p => `<div class="de-carte de-${p.niveau}"><div class="de-tete"><span class="de-icone" aria-hidden="true">${ICONES[p.niveau]}</span><span class="mono">${p.rubrique}</span><strong>${echapper(p.titre)}</strong></div>` +
-        `<p class="de-detail">${echapper(p.detail)}</p>${p.conseil ? `<p class="de-conseil">${echapper(p.conseil)}</p>` : ""}</div>`).join("") +
+    const ton = rouges ? "rouge" : oranges ? "orange" : "vert";
+    const verdict = rouges ? [`${rouges} point${rouges > 1 ? "s" : ""} à corriger en priorité`, "Vos e-mails risquent de finir en spam et votre domaine peut plus facilement être usurpé."]
+      : oranges ? ["Une bonne base, à renforcer", "La configuration fonctionne, mais quelques réglages amélioreraient la protection de votre domaine."]
+      : ["Configuration solide", "Les protections essentielles sont en place. Pensez à suivre les rapports DMARC dans la durée."];
+    const mx = r.points.find(p => p.rubrique === "MX"), four = mx && (mx.detail.match(/Fournisseur reconnu : ([^.]+)/) || [])[1];
+    const tuiles = r.points.map(p => `<a class="de-tuile de-${p.niveau}" href="#de-${p.rubrique.toLowerCase()}"><span class="de-pt" aria-hidden="true"></span><span class="de-tn">${NOMS[p.rubrique] || p.rubrique}</span><strong>${COURT[p.titre] || echapper(p.titre)}</strong><span class="mono">${p.rubrique === "Chiffrement" ? "MTA-STS" : p.rubrique}</span></a>`).join("");
+    const tries = [...r.points].sort((a, b) => RANG[a.niveau] - RANG[b.niveau]);
+    const cartes = tries.map(p => `<article class="de-carte de-${p.niveau}" id="de-${p.rubrique.toLowerCase()}"><div class="de-tete"><span class="de-icone" aria-hidden="true">${ICONES[p.niveau]}</span><div><span class="mono">${p.rubrique === "Chiffrement" ? "MTA-STS" : p.rubrique} · ${NOMS[p.rubrique] || ""}</span><h4>${echapper(p.titre)}</h4></div></div>` +
+      (p.conseil ? `<p class="de-conseil">${echapper(p.conseil)}</p>` : "") +
+      `<details class="de-tech"><summary>Voir le détail technique</summary><p class="de-detail">${echapper(p.detail)}</p></details></article>`).join("");
+    const aFaire = rouges + oranges;
+    zone.innerHTML =
+      `<div class="de-score de-${ton}"><div class="de-jauge" style="--v:0"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="de-arc" cx="60" cy="60" r="52" pathLength="100"/></svg><div class="de-note"><b>${note}</b><span><span class="de-compte">0</span>/100</span></div></div>` +
+      `<div class="de-verdict"><span class="mono">Résultat pour ${echapper(r.domaine)}</span><h3>${verdict[0]}</h3><p>${verdict[1]}</p>${four ? `<p class="de-four">Messagerie hébergée chez <strong>${echapper(four)}</strong></p>` : ""}</div></div>` +
+      `<div class="de-tuiles">${tuiles}</div>` +
+      `<h3 class="de-titre">${aFaire ? `${aFaire} réglage${aFaire > 1 ? "s" : ""} à revoir, puis ce qui va bien` : "Le détail, point par point"}</h3>` +
+      `<div class="de-cartes">${cartes}</div>` +
       `<div class="de-suite"><p><strong>Ce test ne voit que la surface.</strong> Il lit les informations publiques de votre domaine. Pour vérifier vos envois réels, vos outils et votre messagerie, réservez un diagnostic avec Nicolas.</p><a class="btn" href="https://calendly.com/21sudstudio/30min" target="_blank" rel="noopener">Réserver un diagnostic</a></div>`;
+    const j = zone.querySelector(".de-jauge"), c = zone.querySelector(".de-compte");
+    if (!doux()) { j.style.setProperty("--v", score); c.textContent = score; return; }
+    requestAnimationFrame(() => requestAnimationFrame(() => j.style.setProperty("--v", score)));
+    const t0 = performance.now(); (function pas(t) { const k = Math.min(1, (t - t0) / 1100); c.textContent = Math.round(score * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(pas); })(t0);
   }
 
-  form.addEventListener("submit", async e => {
-    e.preventDefault();
-    const d = nettoyerDomaine(champ.value);
+  function attente(d) {
+    zone.innerHTML = `<div class="de-score de-gris de-charge"><div class="de-jauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="de-arc" cx="60" cy="60" r="52" pathLength="100"/></svg><div class="de-note"><b>…</b></div></div><div class="de-verdict"><span class="mono">Analyse en cours</span><h3>Lecture des enregistrements publics de ${echapper(d)}</h3><p>Réception, expéditeurs autorisés, signature, anti-usurpation : quelques secondes.</p></div></div>` +
+      `<div class="de-tuiles">${["MX", "SPF", "DKIM", "DMARC", "Chiffrement"].map(k => `<div class="de-tuile de-gris de-charge"><span class="de-pt"></span><span class="de-tn">${NOMS[k]}</span><strong>…</strong><span class="mono">${k === "Chiffrement" ? "MTA-STS" : k}</span></div>`).join("")}</div>`;
+  }
+
+  async function lancer(v) {
+    const d = nettoyerDomaine(v);
     if (!d) { zone.innerHTML = '<div class="de-carte de-orange">Indiquez un nom de domaine valide, par exemple <strong>votre-entreprise.fr</strong>, ou une adresse e-mail.</div>'; champ.focus(); return; }
     champ.value = d; bouton.disabled = true; bouton.textContent = "Analyse…";
-    zone.innerHTML = '<div class="de-carte de-gris">Lecture des enregistrements publics de ' + echapper(d) + '…</div>';
+    attente(d);
+    zone.scrollIntoView({ behavior: doux() ? "smooth" : "auto", block: "start" });
     cache.clear();
     try { afficher(await analyser(d)); }
     catch (err) { zone.innerHTML = '<div class="de-carte de-orange">Les serveurs DNS publics n\'ont pas répondu. Vérifiez votre connexion, puis réessayez.</div>'; }
     bouton.disabled = false; bouton.textContent = "Analyser";
-    zone.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-  });
+  }
+
+  form.addEventListener("submit", e => { e.preventDefault(); lancer(champ.value); });
+  // Domaine transmis depuis une autre page (?domaine= ou mini-formulaire des pages de service)
+  let transmis = new URLSearchParams(location.search).get("domaine");
+  try { transmis = transmis || sessionStorage.getItem("de-domaine"); sessionStorage.removeItem("de-domaine"); } catch (e) { }
+  if (transmis) lancer(transmis);
 })();
