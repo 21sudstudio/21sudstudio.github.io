@@ -143,3 +143,18 @@ html,body{overflow-x:clip}
 .pill{position:fixed}
 @media(max-width:760px){.pill .nav a:not(.btn){display:none}.pill{flex-wrap:nowrap;justify-content:space-between}.pill .nav{flex-wrap:nowrap}.pill .btn{padding:9px 14px;font-size:13px;white-space:nowrap}.pill .brand{white-space:nowrap;font-size:14px}.pill{padding:6px 6px 6px 12px}.pill .brand{font-size:15px}
 .band{margin-top:0;padding-top:28px}.band:before{top:0}}
+/* ---- Survol des éléments cliquables (23/12) ---- */
+a.card,.card:has(a.etire){transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background-color .22s ease}
+a.card:hover,.card:has(a.etire):hover{transform:translateY(-4px);border-color:rgba(255,138,61,.6);box-shadow:0 22px 46px -22px rgba(255,138,61,.55)}
+.clair a.card:hover,.clair .card:has(a.etire):hover{background:#fff;border-color:rgba(255,138,61,.55);box-shadow:0 24px 48px -24px rgba(11,32,39,.38)}
+a.card:focus-visible,a.etire:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+a.card>span:last-child svg{transition:transform .22s ease}
+a.card:hover>span:last-child svg{transform:translateX(5px)}
+a.card:hover>span:last-child{text-decoration:underline;text-underline-offset:4px}
+a.etire::after{content:'';position:absolute;inset:0;border-radius:22px}
+.card:has(a.etire):hover a.etire{border-color:var(--or)}
+a.chip{text-decoration:none;transition:border-color .2s,background-color .2s,color .2s}
+a.chip:hover{border-color:var(--or);background:rgba(255,138,61,.12);color:var(--tx)}
+.ghost,.glass{transition:border-color .2s,background-color .2s,color .2s}
+.btn{transition:background-color .2s,transform .2s}.btn:hover{transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){a.card:hover,.card:has(a.etire):hover,.btn:hover{transform:none}}

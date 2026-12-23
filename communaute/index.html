@@ -27,6 +27,12 @@
     .card .logo { width: 64px; height: 64px; object-fit: contain; border-radius: 14px; margin-bottom: 12px; display: block; }
     .card .buttons { margin-top: 6px; }
     .cards { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .card { position: relative; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+    .card:has(a.etire):hover { transform: translateY(-4px); border-color: rgba(63, 208, 255, .55); box-shadow: 0 20px 44px -20px rgba(63, 208, 255, .45); }
+    .card a.etire { position: static; }
+    a.etire::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
+    .card:has(a.etire):hover a.etire { background: rgba(47, 195, 195, 0.12); }
+    @media (prefers-reduced-motion: reduce) { .card:has(a.etire):hover { transform: none; } }
   </style>
   <script src="../assets/site.js" defer></script>
 </head>
@@ -121,26 +127,26 @@
             <img class="logo" src="../assets/img/logo-austi-os.webp" alt="" width="64" height="64">
             <h3>AUSTI OS</h3>
             <p><span lang="en">Save Our System: the free community system for the Atari VCS, with new themes, a Store that stays on your console and every controller.</span><span lang="fr">Save Our System : le système communautaire et gratuit de l'Atari VCS, avec de nouveaux thèmes, une Boutique qui reste sur votre console et toutes les manettes.</span></p>
-            <div class="buttons"><a class="btn ghost" href="../austi-os/"><span lang="en">Discover</span><span lang="fr">Découvrir</span></a></div>
+            <div class="buttons"><a class="btn ghost etire" href="../austi-os/"><span lang="en">Discover</span><span lang="fr">Découvrir</span></a></div>
           </div>
           <div class="card">
             <img class="logo" src="../assets/img/logo-austi-companion.webp" alt="" width="64" height="64">
             <h3>AUSTI COMPANION</h3>
             <p><span lang="en">Your phone as the console's remote: touchpad, keyboard and controller. Included in AUSTI OS.</span><span lang="fr">Votre téléphone comme télécommande de la console : pavé tactile, clavier et manette. Inclus dans AUSTI OS.</span></p>
-            <div class="buttons"><a class="btn ghost" href="../austi-os/#companion"><span lang="en">Discover</span><span lang="fr">Découvrir</span></a></div>
+            <div class="buttons"><a class="btn ghost etire" href="../austi-os/#companion"><span lang="en">Discover</span><span lang="fr">Découvrir</span></a></div>
           </div>
           <div class="card">
             <img class="logo" src="../assets/img/icon-creator.png" alt="" width="64" height="64">
             <h3>AUSTI USB CREATOR</h3>
             <p><span lang="en">Make your installation key or an update key. Windows, Linux, macOS.</span><span lang="fr">Préparez votre clé d'installation ou de mise à jour. Windows, Linux, macOS.</span></p>
-            <div class="buttons"><a class="btn ghost" href="../austi-usb-creator/"><span lang="en">Download</span><span lang="fr">Télécharger</span></a></div>
+            <div class="buttons"><a class="btn ghost etire" href="../austi-usb-creator/"><span lang="en">Download</span><span lang="fr">Télécharger</span></a></div>
           </div>
           <div class="card">
             <img class="logo" src="../assets/img/icon-backup.png" alt="" width="64" height="64">
             <span class="tag soon"><span lang="en">Coming soon</span><span lang="fr">Bientôt</span></span>
             <h3>AUSTI BACKUP</h3>
             <p><span lang="en">Back up the Atari VCS Store games you own.</span><span lang="fr">Sauvegardez les jeux du Store Atari VCS que vous possédez.</span></p>
-            <div class="buttons"><a class="btn ghost" href="../austi-backup/"><span lang="en">Learn more</span><span lang="fr">En savoir plus</span></a></div>
+            <div class="buttons"><a class="btn ghost etire" href="../austi-backup/"><span lang="en">Learn more</span><span lang="fr">En savoir plus</span></a></div>
           </div>
         </div>
       </div>
