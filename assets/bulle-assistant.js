@@ -4,7 +4,7 @@
    3.2 : « Envoyer ma demande à Nicolas » — l'IA propose un résumé, le visiteur le relit, remplit ses coordonnées
    et donne son accord ; la passerelle transmet à n8n, qui écrit uniquement à contact@21sudstudio.com.
    3.6 : boutons vers les outils gratuits ; l'assistant connaît les résumés des analyses faites avec ces outils
-   (gardés 24 h dans ce navigateur par assets/outils/analyses.js, sans adresse e-mail ni mot de passe) et peut
+   (gardés dans l'onglet le temps de la visite par assets/outils/analyses.js, sans adresse e-mail ni mot de passe) et peut
    les joindre à la demande, si le visiteur le laisse coché. */
 (() => {
   const s = document.currentScript;
@@ -18,8 +18,9 @@
     OUTIL_MDP: { fr: "Tester un mot de passe", en: "Test a password", href: "/outils/mot-de-passe/" },
     OUTIL_CERT: { fr: "Vérifier mes certificats HTTPS", en: "Check my HTTPS certificates", href: "/outils/certificat/" },
   };
-  // Résumés des analyses faites avec les outils du site (navigateur uniquement, 24 h)
-  const analyses = () => { try { return JSON.parse(localStorage.getItem("21sud-analyses") || "[]").filter(a => a && a.texte && Date.now() - a.t < 864e5); } catch (e) { return []; } };
+  // Résumés des analyses faites avec les outils du site (dans cet onglet, le temps de la visite)
+  try { localStorage.removeItem("21sud-analyses"); } catch (e) { }
+  const analyses = () => { try { return JSON.parse(sessionStorage.getItem("21sud-analyses") || "[]").filter(a => a && a.texte && Date.now() - a.t < 864e5); } catch (e) { return []; } };
   const T = {
     fr: {
       demande: "Envoyer ma demande à Nicolas",
@@ -168,10 +169,12 @@
 
   // Signale la dernière analyse faite avec les outils, une seule fois par analyse
   let derniereVue = 0;
+  try { derniereVue = +sessionStorage.getItem("21sud-analyse-vue") || 0; } catch (e) { }
+  const marquerVue = t => { derniereVue = t; try { sessionStorage.setItem("21sud-analyse-vue", t); } catch (e) { } };
   function signalerAnalyse() {
     const a = analyses().pop();
     if (!a || a.t <= derniereVue || demandeEnvoyee) return;
-    derniereVue = a.t;
+    marquerVue(a.t);
     const t = T[lgConv];
     bulle(t.analyseVue + "\n« " + a.texte + " »\n" + t.analyseSuite, "a21-ia");
     lien("EMAIL", lgConv);
@@ -182,7 +185,7 @@
   // « Envoyer ce résultat à Nicolas » depuis une page d'outil
   addEventListener("a21:demande", () => {
     if (!racine.classList.contains("a21-ouvert")) ouvrir();
-    derniereVue = Math.max(derniereVue, ...analyses().map(a => a.t), 0);
+    marquerVue(Math.max(derniereVue, ...analyses().map(a => a.t), 0));
     ouvrirDemande();
   });
 
