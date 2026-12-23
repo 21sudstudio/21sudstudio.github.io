@@ -64,7 +64,9 @@
   .a21{--fond:#0b1a24;--carte:#102532;--txt:#e8f1f2;--mu:#9fb4b8;--acc:#ff8a3d;--err:#ff6b6b;--bord:rgba(255,255,255,.12);font:15px/1.5 Inter,system-ui,sans-serif;color:var(--txt);text-align:left}
   .a21 *{box-sizing:border-box}
   .a21-bouton{position:fixed;right:20px;bottom:20px;z-index:9998;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;border:1px solid var(--bord);background:rgba(11,26,36,.85);backdrop-filter:blur(14px);color:var(--txt);font:600 15px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-  .a21-bouton i{width:9px;height:9px;border-radius:50%;background:var(--acc)}
+  .a21-bouton i{width:9px;height:9px;border-radius:50%;background:var(--acc);animation:a21-souffle 2.8s ease-in-out infinite}
+  @keyframes a21-souffle{0%,100%{background:#ff8a3d;box-shadow:0 0 0 0 rgba(255,138,61,.55)}50%{background:#ffc46b;box-shadow:0 0 0 6px rgba(255,138,61,0)}}
+  .a21-calme .a21-bouton i{animation:none}
   .a21 button:focus-visible,.a21 textarea:focus-visible,.a21 input:focus-visible,.a21 a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
   .a21-panneau{position:fixed;right:20px;bottom:84px;z-index:9999;width:min(380px,calc(100vw - 24px));height:min(600px,calc(100vh - 110px));display:none;flex-direction:column;border-radius:18px;border:1px solid var(--bord);background:var(--fond);box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden}
   .a21-ouvert .a21-panneau{display:flex}
@@ -110,7 +112,7 @@
   .a21-vue a{color:var(--acc)}
   .a21-points::after{content:"…";animation:a21p 1s steps(3) infinite}
   @keyframes a21p{0%{content:"."}33%{content:".."}66%{content:"…"}}
-  @media (prefers-reduced-motion:reduce){.a21-points::after{animation:none}}
+  @media (prefers-reduced-motion:reduce){.a21-points::after,.a21-bouton i{animation:none}}
   @media (max-width:640px){.a21-bouton{right:12px;bottom:12px;padding:9px 14px;font-size:14px}.a21-panneau{right:12px;bottom:66px;width:calc(100vw - 24px);height:calc(100vh - 90px);height:calc(100dvh - 90px)}}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -129,6 +131,7 @@
     </section>`;
   document.body.appendChild(racine);
   setTimeout(() => majBoutonDemande(), 0);
+  try { if (sessionStorage.getItem("21sud-bulle-vue")) racine.classList.add("a21-calme"); } catch (e) { }
 
   const bouton = racine.querySelector(".a21-bouton"), fil = racine.querySelector(".a21-fil"),
         form = racine.querySelector(".a21-form"), zone = form.querySelector("textarea"), envoi = form.querySelector("button"),
@@ -158,6 +161,7 @@
   const ouvrir = () => {
     racine.classList.toggle("a21-ouvert");
     const o = racine.classList.contains("a21-ouvert");
+    if (o) { racine.classList.add("a21-calme"); try { sessionStorage.setItem("21sud-bulle-vue", "1"); } catch (e) { } }
     bouton.setAttribute("aria-expanded", o);
     if (o && !fil.childElementCount) { bulle(ACCUEIL, "a21-ia"); signalerAnalyse(); }
     if (o && !racine.classList.contains("a21-envoi")) zone.focus();
