@@ -161,6 +161,22 @@ a.de-tuile:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(11,32,39
 .clair .de-a-nicolas,.clair .de-a-nicolas:hover,.de-suite .ghost,.de-suite .ghost:hover{color:#eef4f3}
 .clair .etapes .mono,.clair .n,.clair .eb{color:#b4520c}
 .de-gris{--c:#7d8d91}
+#video{scroll-margin-top:96px}
+.video-tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;margin-bottom:28px}
+.video-cadre{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#06121a;border:1px solid var(--ln2);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.video-cadre iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-lancer{position:absolute;inset:0;padding:0;border:0;background:none;cursor:pointer;color:#fff}
+.video-lancer img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease,filter .3s}
+.video-lancer:hover img{transform:scale(1.03);filter:brightness(1.08)}
+.video-play{position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;display:grid;place-content:center;background:var(--or);color:#140904;box-shadow:0 0 0 10px rgba(255,138,61,.25);transition:transform .2s,box-shadow .2s}
+.video-play svg{margin-left:4px}
+.video-lancer:hover .video-play,.video-lancer:focus-visible .video-play{transform:scale(1.08);box-shadow:0 0 0 16px rgba(255,138,61,.18)}
+.video-lancer:focus-visible{outline:3px solid var(--or);outline-offset:-3px}
+.video-info{position:absolute;left:28px;bottom:24px;display:grid;gap:2px;text-align:left}
+.video-info b{font:600 22px 'Space Grotesk',Inter,sans-serif}.video-info span{color:#cddadb;font-size:14px}
+.video-note{margin:14px 0 0;color:var(--mu);font-size:14px}.video-note a{color:var(--or)}
+@media(max-width:600px){.video-play{width:64px;height:64px;margin:-32px 0 0 -32px}.video-info{left:16px;bottom:14px}.video-info b{font-size:17px}.video-cadre{border-radius:16px}}
+@media (prefers-reduced-motion:reduce){.video-lancer img,.video-play{transition:none}}
 .ce-note{color:#56696e;font-size:14.5px;margin:6px 0 0;max-width:780px}
 .ce-table{overflow-x:auto;border-radius:16px;border:1px solid var(--ln);background:#fff}
 .ce-table table{width:100%;border-collapse:collapse;font-size:14.5px}
