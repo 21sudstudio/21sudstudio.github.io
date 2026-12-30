@@ -177,6 +177,7 @@ a.de-tuile:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(11,32,39
 .video-note{margin:14px 0 0;color:var(--mu);font-size:14px}.video-note a{color:var(--or)}
 @media(max-width:600px){.video-play{width:64px;height:64px;margin:-32px 0 0 -32px}.video-info{left:16px;bottom:14px}.video-info b{font-size:17px}.video-cadre{border-radius:16px}}
 @media (prefers-reduced-motion:reduce){.video-lancer img,.video-play{transition:none}}
+.suivre{margin:16px 0 0;color:var(--mu);font-size:15px}.suivre a{color:var(--tx)}.suivre a:hover{color:#ffd2a8}
 .ce-note{color:#56696e;font-size:14.5px;margin:6px 0 0;max-width:780px}
 .ce-table{overflow-x:auto;border-radius:16px;border:1px solid var(--ln);background:#fff}
 .ce-table table{width:100%;border-collapse:collapse;font-size:14.5px}
