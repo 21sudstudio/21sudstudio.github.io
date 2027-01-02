@@ -192,6 +192,7 @@ a.de-tuile:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(11,32,39
 .fo-note{display:flex;flex-wrap:wrap;gap:32px 56px;align-items:flex-start}.fo-note>div:first-child{flex:3 1 460px;min-width:0}
 .fo-credits{flex:2 1 300px;min-width:0;padding:22px 24px;border-radius:18px;border:1px solid var(--ln2);background:rgba(255,255,255,.03)}
 @media(max-width:700px){.fo-hero::before{background:linear-gradient(0deg,#06121a 10%,rgba(6,18,26,.82) 60%,rgba(6,18,26,.55) 100%)}}
+.enclair{margin:18px 0 6px;padding:14px 18px;border-left:3px solid var(--or);border-radius:0 12px 12px 0;background:rgba(255,138,61,.1);font-size:18px;line-height:1.5;max-width:680px}.enclair strong{color:#ffd2a8}
 .ce-note{color:#56696e;font-size:14.5px;margin:6px 0 0;max-width:780px}
 .ce-table{overflow-x:auto;border-radius:16px;border:1px solid var(--ln);background:#fff}
 .ce-table table{width:100%;border-collapse:collapse;font-size:14.5px}
